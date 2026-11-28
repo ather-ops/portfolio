@@ -3,7 +3,7 @@ import { caseStudies, getCase } from "./projectData";
 import Header from "./Header";
 import { AwButton, CircleArrow, Kicker, Reveal } from "./ui";
 import Cta from "./Cta";
-import { CaseTicket } from "./ticket";
+import { BentoHeader } from "./bento";
 
 export default function ProjectPage({ slug }: { slug: string }) {
   const project = getCase(slug);
@@ -72,7 +72,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
             </div>
 
             <aside className="aw-case-aside">
-              <CaseTicket project={project} total={String(caseStudies.length).padStart(2, "0")} />
+              <BentoHeader project={project} total={String(caseStudies.length).padStart(2, "0")} />
             </aside>
           </div>
         </div>
