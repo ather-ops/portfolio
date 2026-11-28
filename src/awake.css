@@ -1845,471 +1845,608 @@ section[id] {
   outline-offset: 1px;
 }
 
-/* ── Work: editorial case-study cards (no screenshots) ───────────────── */
+/* ── Work: the bento board ──────────────────────────────────────────────── */
 .aw-work {
   padding-top: clamp(64px, 7vw, 100px);
 }
 
-.aw-feature-grid {
+
+/* ── Work bento ──────────────────────────────────────────────────────────
+   Pastel tiles in a board, after the reference: soft saturated fills, a big
+   rounded shell, each tile holding a small mock of the thing it describes.
+   The mock is drawn from the project's measured facts, not a screenshot.
+
+   Motion is macOS-flavoured: a spring lift, a lean toward the pointer, the
+   inner mock drifting at its own rate for depth, and a highlight that
+   follows the cursor. Every transition collapses under reduced-motion. */
+
+.aw-bento {
+  margin-top: 20px;
+  padding: clamp(8px, 1vw, 14px);
+  border-radius: clamp(20px, 2.4vw, 30px);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.9), transparent 52%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.5));
+  box-shadow:
+    inset 0 0 0 1px var(--aw-sheen),
+    0 34px 60px -52px rgba(16, 17, 18, 0.5);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-theme="dark"] .aw-bento {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.1), transparent 52%),
+    linear-gradient(165deg, rgba(30, 32, 38, 0.9), rgba(16, 17, 22, 0.7));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 34px 60px -50px rgba(0, 0, 0, 0.8);
+}
+
+/* The board: 3 up, then 2 down, exactly the reference's rhythm. */
+.aw-bento-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: stretch;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 14px);
 }
 
-.aw-feature-span {
-  grid-column: 1 / -1;
-}
-
-.aw-project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.aw-feature-grid > *,
-.aw-project-grid > * {
+.aw-bento-grid > * {
   display: flex;
   min-width: 0;
 }
 
-/* Ticket card: body + perforated stub, notches cut into the seam. */
-.aw-tk {
-  --tk-notch: 9px;
-  --tk-stub: 88px;
-  --tk-perf: rgba(16, 17, 18, 0.3);
-  --tk-ink: var(--aw-ink);
-  --tk-ink-soft: var(--aw-ink-52);
-  --tk-ink-faint: var(--aw-ink-42);
-  --tk-rule: var(--aw-line-strong);
+.aw-bento-grid > .aw-bento--md {
+  grid-column: span 2;
+}
+
+.aw-bento-grid > .aw-bento--lg {
+  grid-column: span 3;
+}
+
+.aw-bento-row2 {
+  display: contents;
+}
+
+/* ── The tile ────────────────────────────────────────────────────────── */
+
+.aw-bn {
+  --bn-ink: #1d1b22;
+  --bn-ink-soft: rgba(29, 27, 34, 0.72);
+  --bn-ink-faint: rgba(29, 27, 34, 0.55);
+  --bn-glass: rgba(255, 255, 255, 0.72);
+  --bn-glass-line: rgba(255, 255, 255, 0.8);
+  --mx: 50%;
+  --my: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --dx: 0px;
+  --dy: 0px;
   position: relative;
   display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 8px;
   min-width: 0;
-  min-height: 232px;
-  border-radius: 18px;
-  color: var(--tk-ink);
+  overflow: hidden;
+  padding: 16px 16px 14px;
+  border-radius: clamp(16px, 1.6vw, 22px);
+  color: var(--bn-ink);
+  text-decoration: none;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* the cursor highlight: a soft bloom that tracks the pointer */
+.aw-bn-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0) 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.aw-bn:hover .aw-bn-sheen {
+  opacity: 1;
+}
+
+.aw-bn:hover {
   box-shadow:
-    inset 0 0 0 1px var(--aw-sheen-soft),
-    0 18px 34px -32px rgba(16, 17, 18, 0.42);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-  /* the two notches: one at the seam on the top edge, one on the bottom edge */
-  mask-image:
-    radial-gradient(circle var(--tk-notch) at calc(100% - var(--tk-stub)) 0, #0000 96%, #000 100%),
-    radial-gradient(circle var(--tk-notch) at calc(100% - var(--tk-stub)) 100%, #0000 96%, #000 100%);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    radial-gradient(circle var(--tk-notch) at calc(100% - var(--tk-stub)) 0, #0000 96%, #000 100%),
-    radial-gradient(circle var(--tk-notch) at calc(100% - var(--tk-stub)) 100%, #0000 96%, #000 100%);
-  -webkit-mask-composite: source-in;
+    inset 0 0 0 1px var(--bn-glass-line),
+    0 28px 46px -30px rgba(16, 17, 18, 0.42);
 }
 
-.aw-tk:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    inset 0 0 0 1px var(--aw-sheen-soft),
-    0 26px 46px -34px rgba(16, 17, 18, 0.5);
+.aw-bn:focus-visible {
+  outline: 2px solid var(--aw-ink);
+  outline-offset: 3px;
 }
 
-.aw-tk--lg {
-  --tk-notch: 11px;
-  --tk-stub: 118px;
-  min-height: 272px;
-}
-
-/* Tones */
-.aw-tk--lav {
-  --tk-ink: #2a1e52;
-  --tk-ink-soft: rgba(42, 30, 82, 0.8);
-  --tk-ink-faint: rgba(42, 30, 82, 0.68);
-  --tk-rule: rgba(42, 30, 82, 0.16);
-  --tk-perf: rgba(42, 30, 82, 0.32);
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
-    linear-gradient(150deg, #f1e9ff 0%, #ddcdff 54%, #c1a5ff 100%);
-}
-
-.aw-tk--blue {
-  --tk-ink: #10294f;
-  --tk-ink-soft: rgba(16, 41, 79, 0.8);
-  --tk-ink-faint: rgba(16, 41, 79, 0.68);
-  --tk-rule: rgba(16, 41, 79, 0.16);
-  --tk-perf: rgba(16, 41, 79, 0.3);
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
-    linear-gradient(150deg, #e4f1ff 0%, #c5e0ff 54%, #9dc9ff 100%);
-}
-
-.aw-tk--peach {
-  --tk-ink: #4b2413;
-  --tk-ink-soft: rgba(75, 36, 19, 0.82);
-  --tk-ink-faint: rgba(75, 36, 19, 0.7);
-  --tk-rule: rgba(75, 36, 19, 0.16);
-  --tk-perf: rgba(75, 36, 19, 0.3);
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
-    linear-gradient(150deg, #ffeedd 0%, #ffd7b3 54%, #ffb885 100%);
-}
-
-.aw-tk--green {
-  --tk-ink: #16311a;
-  --tk-ink-soft: rgba(22, 49, 26, 0.82);
-  --tk-ink-faint: rgba(22, 49, 26, 0.7);
-  --tk-rule: rgba(22, 49, 26, 0.16);
-  --tk-perf: rgba(22, 49, 26, 0.3);
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.5), transparent 58%),
-    linear-gradient(150deg, #edf9e1 0%, #d3efbb 54%, #b2e096 100%);
-}
-
-.aw-tk--dark {
-  --tk-ink: #f6f5fb;
-  --tk-ink-soft: rgba(246, 245, 251, 0.82);
-  --tk-ink-faint: rgba(246, 245, 251, 0.66);
-  --tk-rule: rgba(255, 255, 255, 0.18);
-  --tk-perf: rgba(255, 255, 255, 0.34);
-  box-shadow: 0 22px 44px -32px rgba(16, 17, 18, 0.6);
-  background:
-    radial-gradient(90% 120% at 88% -6%, rgba(148, 118, 255, 0.5), transparent 56%),
-    linear-gradient(150deg, #1a1826 0%, #241d3d 52%, #121218 100%);
-}
-
-/* Body */
-.aw-tk-body {
+/* Copy sits above the mock, and lifts a hair toward the reader */
+.aw-bn-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: 7px;
   min-width: 0;
-  padding: 16px 16px 15px;
+  max-width: 34ch;
+  transform: translateZ(18px);
 }
 
-.aw-tk--lg .aw-tk-body {
-  padding: 20px 20px 18px;
-}
-
-.aw-tk-top {
+.aw-bn-meta {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-width: 0;
+  gap: 7px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bn-ink-faint);
 }
 
-.aw-tk-index {
-  flex: none;
-  color: var(--tk-ink-faint);
-  font-family: var(--aw-serif);
-  font-size: 15px;
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.aw-bn-index {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--bn-ink);
+  font-variant-numeric: tabular-nums;
 }
 
-.aw-tk--lg .aw-tk-index {
-  font-size: 18px;
-}
-
-.aw-tk-cat {
+.aw-bn-cat {
   min-width: 0;
   overflow: hidden;
-  color: var(--tk-ink-faint);
-  font-size: 7.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
   text-overflow: ellipsis;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.aw-tk-title {
-  margin: 12px 0 0;
-  font-size: clamp(21px, 1.85vw, 26px);
+.aw-bn-title {
+  margin: 0;
+  font-size: clamp(19px, 1.7vw, 25px);
   font-weight: 500;
-  line-height: 1.03;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
-.aw-tk--lg .aw-tk-title {
-  margin-top: 14px;
-  font-size: clamp(28px, 2.8vw, 40px);
-  line-height: 1.01;
+.aw-bn--md .aw-bn-title {
+  font-size: clamp(17px, 1.4vw, 21px);
 }
 
-.aw-tk-title .aw-italic {
-  font-size: 1.03em;
-}
-
-.aw-tk-summary {
-  margin: 9px 0 0;
-  color: var(--tk-ink-soft);
-  font-size: 10.5px;
-  line-height: 1.45;
+.aw-bn-sum {
+  margin: 0;
+  color: var(--bn-ink-soft);
+  font-size: 11.5px;
+  line-height: 1.5;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 
-.aw-tk--lg .aw-tk-summary {
-  max-width: 460px;
-  font-size: 12px;
-  line-height: 1.5;
+.aw-bn--lg .aw-bn-sum {
   -webkit-line-clamp: 4;
+  max-width: 46ch;
 }
 
-.aw-tk-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 22px;
-}
-
-.aw-tk-metrics > div {
-  padding-top: 11px;
-  border-top: 1px solid var(--tk-rule);
-}
-
-.aw-tk-metrics strong {
-  display: block;
-  font-size: clamp(17px, 1.5vw, 21px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.aw-tk-metrics span {
-  display: block;
-  margin-top: 5px;
-  color: var(--tk-ink-faint);
-  font-size: 7px;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.aw-tk-foot {
+.aw-bn-foot {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: auto;
-  padding-top: 16px;
+  margin-top: 2px;
 }
 
-/* keep the arrow pinned to the card's bottom edge whatever the labels do */
-.aw-tk-foot > :last-child {
-  margin-bottom: 0;
-}
-
-.aw-tk-metrics span {
-  min-height: 2.5em;
-}
-
-.aw-tk--lg .aw-tk-metrics + .aw-tk-foot {
-  margin-top: 0;
-  padding-top: 18px;
-}
-
-.aw-tk-read {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.aw-tk .aw-tag {
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--tk-ink-soft);
-  font-size: 7.5px;
-  backdrop-filter: blur(4px);
-}
-
-.aw-tk--dark .aw-tag {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--tk-ink-soft);
-}
-
-.aw-tk-arrow {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  border: 1px solid var(--tk-rule);
-  border-radius: 999px;
-  color: var(--tk-ink);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.aw-tk--lg .aw-tk-arrow {
-  width: 30px;
-  height: 30px;
-}
-
-.aw-tk:hover .aw-tk-arrow {
-  border-color: transparent;
-  background: var(--tk-ink);
-  color: var(--tk-tone-bg, #fff);
-}
-
-.aw-tk--lav:hover .aw-tk-arrow {
-  background: #4a22c4;
-  color: #fff;
-}
-
-.aw-tk--blue:hover .aw-tk-arrow {
-  background: #17418c;
-  color: #fff;
-}
-
-.aw-tk--peach:hover .aw-tk-arrow {
-  background: #9c431f;
-  color: #fff;
-}
-
-.aw-tk--green:hover .aw-tk-arrow {
-  background: #235c2c;
-  color: #fff;
-}
-
-.aw-tk--dark:hover .aw-tk-arrow {
-  background: #fff;
-  color: #14131a;
-}
-
-/* Stub: detached half of the ticket */
-.aw-tk-stub {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  width: var(--tk-stub);
-  padding: 14px 12px 12px;
-  border-left: 1px dashed var(--tk-perf);
-}
-
-.aw-tk--lg .aw-tk-stub {
-  padding: 18px 14px 14px;
-}
-
-.aw-tk-stub-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--tk-ink-faint);
-  font-size: 6.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.aw-tk-stub-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 16px;
-}
-
-.aw-tk--lg .aw-tk-stub-meta {
-  margin-top: 22px;
-  gap: 11px;
-}
-
-.aw-tk-stub-label {
-  display: block;
-  color: var(--tk-ink-faint);
-  font-size: 6.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.aw-tk-stub-value {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 3px;
+.aw-bn-year {
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bn-ink-faint);
+  font-variant-numeric: tabular-nums;
 }
 
-.aw-tk--lg .aw-tk-stub-value {
-  font-size: 10.5px;
-}
-
-.aw-tk-stub-of {
-  color: var(--tk-ink-faint);
-  font-weight: 500;
-}
-
-.aw-tk-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: currentColor;
-}
-
-.aw-tk-dot--live {
-  background: #2fa44f;
-  box-shadow: 0 0 0 2px rgba(47, 164, 79, 0.2);
-}
-
-.aw-tk-dot--code,
-.aw-tk-dot--ongoing {
-  background: #c98a12;
-  box-shadow: 0 0 0 2px rgba(201, 138, 18, 0.18);
-}
-
-.aw-tk-dot--paused {
-  background: #9b9c9f;
-}
-
-/* Barcode: two printed stripe passes, phased per project */
-.aw-tk-code {
-  display: block;
-  height: 17px;
-  margin-top: auto;
-  padding-top: 18px;
-  background-image:
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 4px, transparent 4px 9px);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 100% 62%;
-  background-position: 0 0, 0 100%;
-  background-origin: content-box;
-  background-clip: content-box;
-  color: var(--tk-ink);
-  opacity: 0.5;
-  mask-image: linear-gradient(90deg, #000 0 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, #000 0 92%, transparent 100%);
-}
-
-.aw-tk--lg .aw-tk-code {
-  height: 20px;
-}
-
-.aw-tk--dark .aw-tk-code {
+.aw-bn-of {
   opacity: 0.62;
 }
 
-.aw-tk-code > span {
-  display: none;
+.aw-bn-go {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bn-glass);
+  box-shadow: inset 0 0 0 1px var(--bn-glass-line);
+  color: inherit;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
 }
 
-.aw-tk-code > span {
-  height: 100%;
-  background: var(--tk-ink);
+.aw-bn:hover .aw-bn-go {
+  transform: translate(2px, -2px) scale(1.06);
+  background: rgba(255, 255, 255, 0.95);
 }
 
-.aw-tk-code > span.is-short {
-  height: 62%;
+/* ── The mock inside the tile ────────────────────────────────────────── */
+
+.aw-bn-mock {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bn-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--bn-glass-line),
+    0 14px 26px -22px rgba(16, 17, 18, 0.5);
+  /* parallax: the mock drifts opposite the copy, on its own spring */
+  transform: translate3d(var(--dx), var(--dy), 26px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.aw-bn-mock-top,
+.aw-bn-board-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bn-ink-faint);
+}
+
+.aw-bn-mock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.aw-bn-mock-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-bn-mock-live {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  color: var(--bn-ink);
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+}
+
+/* metric cells */
+.aw-bn-mock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.aw-bn-mock-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 5px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.aw-bn-mock-cell strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-bn-mock-cell em {
+  font-size: 7px;
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--bn-ink-faint);
+}
+
+/* bars, seeded per project */
+.aw-bn-mock-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.aw-bn-mock-bars span {
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.28;
+  width: var(--w);
+  transform-origin: left center;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.aw-bn:hover .aw-bn-mock-bars span {
+  opacity: 0.42;
+}
+
+/* the wide board: a chart of the project's own shape */
+.aw-bn-mock--board {
+  gap: 9px;
+}
+
+.aw-bn-board-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 52px;
+  padding-top: 4px;
+}
+
+.aw-bn-board-chart span {
+  flex: 1;
+  height: var(--h);
+  border-radius: 4px 4px 2px 2px;
+  background: currentColor;
+  opacity: 0.24;
+  transform-origin: bottom center;
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-bn--lg:hover .aw-bn-board-chart span {
+  opacity: 0.4;
+  transform: scaleY(1.06);
+}
+
+.aw-bn-board-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  color: var(--bn-ink-faint);
+}
+
+.aw-bn-board-foot strong {
+  color: var(--bn-ink);
+  font-weight: 600;
+}
+
+/* Wide tiles keep the same vertical order as the small ones — copy, then a
+   short mock band — so the board reads as one system. */
+.aw-bn--lg {
+  gap: 12px;
+  padding: 20px;
+  min-height: 300px;
+}
+
+.aw-bn--lg .aw-bn-copy {
+  max-width: 52ch;
+}
+
+.aw-bn--lg .aw-bn-sum {
+  -webkit-line-clamp: 3;
+}
+
+/* ── Tones: the reference's pastels, raised slightly for type contrast ── */
+
+.aw-bn--lav {
+  background: linear-gradient(160deg, #e9d4ff 0%, #d3b4fb 58%, #b894f5 100%);
+}
+
+.aw-bn--blue {
+  background: linear-gradient(160deg, #d0ecff 0%, #aedcfb 58%, #7fc7f0 100%);
+}
+
+.aw-bn--peach {
+  background: linear-gradient(160deg, #ffe2cd 0%, #ffcaa6 58%, #ffaf80 100%);
+}
+
+.aw-bn--green {
+  background: linear-gradient(160deg, #e2fbc8 0%, #c6f0a0 58%, #a3e677 100%);
+}
+
+.aw-bn--dark {
+  --bn-ink: #f5f3fb;
+  --bn-ink-soft: rgba(245, 243, 251, 0.78);
+  --bn-ink-faint: rgba(245, 243, 251, 0.58);
+  --bn-glass: rgba(255, 255, 255, 0.12);
+  --bn-glass-line: rgba(255, 255, 255, 0.2);
+  background:
+    radial-gradient(96% 120% at 88% -8%, rgba(150, 120, 255, 0.56), transparent 58%),
+    linear-gradient(158deg, #211d33 0%, #2a2145 52%, #15131d 100%);
+}
+
+.aw-bn--dark .aw-bn-index,
+.aw-bn--dark .aw-bn-mock-cell,
+.aw-bn--dark .aw-bn-mock-live {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Case-study header: the same object, facts rather than a mock ────── */
+
+.aw-bn--case {
+  gap: 12px;
+  padding: 18px;
+}
+
+.aw-bn--case .aw-bn-copy {
+  flex: none;
+  max-width: none;
+  transform: none;
+}
+
+.aw-bn--case .aw-bn-mock {
+  flex: 1;
+  justify-content: flex-end;
+  transform: none;
+}
+
+.aw-bn--case .aw-bn-foot {
+  margin-top: auto;
+}
+
+.aw-bn-facts {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0;
+}
+
+.aw-bn-facts div {
+  display: grid;
+  gap: 1px;
+}
+
+.aw-bn-facts dt {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bn-ink-faint);
+}
+
+.aw-bn-facts dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--bn-ink-soft);
+}
+
+.aw-bn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--bn-glass);
+  box-shadow: inset 0 0 0 1px var(--bn-glass-line);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bn-ink);
+}
+
+/* ── Entrance: staggered rise, staggered settle ──────────────────────── */
+
+/* The entrance moves a wrapper, so the tile keeps full control of its own
+   transform for the pointer lean. (A `both`-filled animation would otherwise
+   pin the tile's transform and silently kill the tilt.) */
+@keyframes aw-bn-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aw-bn-rise {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  animation: aw-bn-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--bn-i, 0) * 70ms);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .aw-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* halves and wide tiles both take a column, filling every cell cleanly */
+  .aw-bento-grid > .aw-bento--md,
+  .aw-bento-grid > .aw-bento--lg {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .aw-bento {
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .aw-bn {
+    transform: none !important;
+  }
+
+  .aw-bn-mock {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  /* a phone gets one tile per line: two 160px columns would crush the copy */
+  .aw-bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aw-bento-grid > .aw-bento--md,
+  .aw-bento-grid > .aw-bento--lg {
+    grid-column: span 1;
+  }
+
+  .aw-bn--lg,
+  .aw-bn--case {
+    flex-direction: column;
+  }
+
+  .aw-bn-sum {
+    -webkit-line-clamp: 4;
+  }
+}
+
+/* ── Reduced motion: no lean, no parallax, no entrance drift ──────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-bn-rise {
+    animation: none;
+  }
+
+  .aw-bn {
+    transform: none;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .aw-bn-mock,
+  .aw-bn-mock-bars span,
+  .aw-bn-board-chart span,
+  .aw-bn-go {
+    transform: none !important;
+    transition: none;
+  }
+
+  .aw-bn-sheen {
+    display: none;
+  }
+
+  .aw-bn-board-chart span,
+  .aw-bn-mock-bars span {
+    opacity: 0.4;
+  }
 }
 
 .aw-index-head {
@@ -2784,9 +2921,9 @@ section[id] {
 
 .aw-case-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 404px);
   align-items: start;
-  gap: clamp(30px, 4.5vw, 64px);
+  gap: clamp(28px, 4vw, 56px);
   padding-bottom: clamp(36px, 5vw, 60px);
 }
 
@@ -2826,71 +2963,6 @@ section[id] {
   gap: 12px;
   min-width: 0;
 }
-
-/* Same ticket object, now carrying the project's own facts */
-.aw-tk--case {
-  --tk-stub: 104px;
-  flex-direction: row;
-  min-height: 0;
-  cursor: default;
-}
-
-.aw-tk--case:hover {
-  transform: none;
-  box-shadow:
-    inset 0 0 0 1px var(--aw-sheen-soft),
-    0 18px 34px -32px rgba(16, 17, 18, 0.42);
-}
-
-.aw-tk--case .aw-tk-body {
-  padding: 18px 18px 16px;
-}
-
-.aw-tk-facts {
-  margin: 20px 0 0;
-}
-
-.aw-tk-facts > div {
-  padding: 9px 0;
-  border-top: 1px solid var(--tk-rule);
-}
-
-.aw-tk-facts dt {
-  color: var(--tk-ink-faint);
-  font-size: 6.5px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.aw-tk-facts dd {
-  margin: 4px 0 0;
-  color: var(--tk-ink-soft);
-  font-size: 10.5px;
-  line-height: 1.45;
-}
-
-.aw-tk-tags-label {
-  margin-top: 15px;
-}
-
-.aw-tk-tags {
-  margin-top: 8px;
-}
-
-.aw-tk-tags .aw-tag {
-  font-size: 7.5px;
-}
-
-.aw-tk--case .aw-case-extra {
-  margin-top: 8px;
-}
-
-.aw-tk--case .aw-case-extra a {
-  color: var(--tk-ink-soft);
-}
-
-
 
 .aw-case-extra {
   display: flex;
@@ -3663,10 +3735,6 @@ section[id] {
 }
 
 @media (max-width: 900px) {
-  .aw-project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .aw-award-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3681,89 +3749,6 @@ section[id] {
 }
 
 @media (max-width: 700px) {
-  .aw-feature-grid {
-    grid-template-columns: 1fr;
-  }
-
-  /* Narrow screens: the stub rotates into a perforated footer strip */
-  .aw-tk {
-    --tk-notch: 9px;
-    flex-direction: column;
-    min-height: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .aw-tk-body {
-    padding: 17px 16px 14px;
-  }
-
-  .aw-tk-stub {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    width: auto;
-    padding: 12px 16px 13px;
-    border-top: 1px dashed var(--tk-perf);
-    border-left: 0;
-  }
-
-  .aw-tk-stub-brand {
-    flex: 1 0 100%;
-  }
-
-  .aw-tk--case .aw-tk-stub {
-    align-items: flex-start;
-  }
-
-  .aw-tk-stub-meta {
-    flex-direction: row;
-    gap: 18px;
-    margin-top: 0;
-  }
-
-  .aw-tk-code {
-    flex: 1;
-    min-width: 54px;
-    height: 13px;
-    margin: 0;
-    padding: 0;
-    background-size: 100% 100%, 100% 100%;
-    background-position: 0 50%, 0 50%;
-    opacity: 0.42;
-  }
-
-  .aw-tk--lg .aw-tk-code {
-    height: 13px;
-  }
-
-
-  .aw-feature-span {
-    grid-column: auto;
-  }
-
-  .aw-tk {
-    --tk-stub: 82px;
-    min-height: 0;
-  }
-
-  .aw-tk--lg {
-    min-height: 0;
-  }
-
-  .aw-tk--lg .aw-tk-title {
-    font-size: 30px;
-  }
-
-  .aw-tk--lg .aw-tk-summary {
-    max-width: none;
-    font-size: 11.5px;
-  }
-
-  .aw-tk-metrics {
-    padding-top: 18px;
-  }
 
   .aw-index-head {
     display: block;
@@ -3772,10 +3757,6 @@ section[id] {
   .aw-index-count {
     margin-top: 10px;
     text-align: left;
-  }
-
-  .aw-project-grid {
-    grid-template-columns: 1fr;
   }
 
   .aw-skill-groups {
@@ -3926,83 +3907,19 @@ section[id] {
 }
 
 :root[data-theme="dark"] .aw-work-card,
-:root[data-theme="dark"] .aw-tk,
 :root[data-theme="dark"] .aw-award-card {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
-:root[data-theme="dark"] .aw-work-card:hover,
-:root[data-theme="dark"] .aw-tk:hover {
+:root[data-theme="dark"] .aw-work-card:hover {
   box-shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.95);
 }
 
-:root[data-theme="dark"] .aw-tk--dark,
 :root[data-theme="dark"] .aw-award-card--dark {
   border-color: rgba(255, 255, 255, 0.16);
   background: #1b1c21;
 }
 
-
-/* Dark skin: paper-dark ticket bodies, same hues, brighter stub ink */
-:root[data-theme="dark"] .aw-tk--lav {
-  --tk-ink: #efeaff;
-  --tk-ink-soft: rgba(239, 234, 255, 0.82);
-  --tk-ink-faint: rgba(239, 234, 255, 0.66);
-  --tk-rule: rgba(255, 255, 255, 0.16);
-  --tk-perf: rgba(255, 255, 255, 0.28);
-  background:
-    radial-gradient(110% 100% at 100% 0%, rgba(150, 112, 255, 0.32), transparent 60%),
-    linear-gradient(150deg, #241b3a 0%, #1e1734 56%, #150f27 100%);
-}
-
-:root[data-theme="dark"] .aw-tk--blue {
-  --tk-ink: #e9f2ff;
-  --tk-ink-soft: rgba(233, 242, 255, 0.82);
-  --tk-ink-faint: rgba(233, 242, 255, 0.66);
-  --tk-rule: rgba(255, 255, 255, 0.16);
-  --tk-perf: rgba(255, 255, 255, 0.28);
-  background:
-    radial-gradient(110% 100% at 100% 0%, rgba(84, 148, 255, 0.3), transparent 60%),
-    linear-gradient(150deg, #14233c 0%, #101c31 56%, #0a1222 100%);
-}
-
-:root[data-theme="dark"] .aw-tk--peach {
-  --tk-ink: #ffefe2;
-  --tk-ink-soft: rgba(255, 239, 226, 0.82);
-  --tk-ink-faint: rgba(255, 239, 226, 0.66);
-  --tk-rule: rgba(255, 255, 255, 0.16);
-  --tk-perf: rgba(255, 255, 255, 0.28);
-  background:
-    radial-gradient(110% 100% at 100% 0%, rgba(255, 152, 92, 0.26), transparent 60%),
-    linear-gradient(150deg, #2f2117 0%, #261a11 56%, #190f09 100%);
-}
-
-:root[data-theme="dark"] .aw-tk--green {
-  --tk-ink: #eafbe2;
-  --tk-ink-soft: rgba(234, 251, 226, 0.82);
-  --tk-ink-faint: rgba(234, 251, 226, 0.66);
-  --tk-rule: rgba(255, 255, 255, 0.16);
-  --tk-perf: rgba(255, 255, 255, 0.28);
-  background:
-    radial-gradient(110% 100% at 100% 0%, rgba(126, 208, 96, 0.24), transparent 60%),
-    linear-gradient(150deg, #1b2a19 0%, #152113 56%, #0d160d 100%);
-}
-
-:root[data-theme="dark"] .aw-tk--case {
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
-    0 20px 40px -32px rgba(0, 0, 0, 0.9);
-}
-
-:root[data-theme="dark"] .aw-tk--dark {
-  background:
-    radial-gradient(90% 120% at 88% -6%, rgba(158, 128, 255, 0.42), transparent 56%),
-    linear-gradient(150deg, #1d1b2c 0%, #221c38 52%, #101016 100%);
-}
-
-:root[data-theme="dark"] .aw-tk .aw-tag {
-  background: rgba(255, 255, 255, 0.1);
-}
 
 :root[data-theme="dark"] .aw-status {
   background: rgba(255, 255, 255, 0.1);
