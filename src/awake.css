@@ -1851,69 +1851,107 @@ section[id] {
 }
 
 
-/* ── Work bento ──────────────────────────────────────────────────────────
-   Pastel tiles in a board, after the reference: soft saturated fills, a big
-   rounded shell, each tile holding a small mock of the thing it describes.
-   The mock is drawn from the project's measured facts, not a screenshot.
+/* ── Work: the fan ────────────────────────────────────────────────────────
+   After the reference, the work lands as one fanned row of saturated cards
+   whose sculpted emblems sit on a shared plinth line, cropped where the
+   section ends. Quiet type above, one loud object per card.
 
-   Motion is macOS-flavoured: a spring lift, a lean toward the pointer, the
-   inner mock drifting at its own rate for depth, and a highlight that
-   follows the cursor. Every transition collapses under reduced-motion. */
+   Motion is macOS-flavoured: the row eases outward from the centre on entry,
+   each card lifts and leans toward the pointer on a spring, and the emblem
+   drifts on its own plane. Everything collapses under reduced-motion. */
 
-.aw-bento {
-  margin-top: 20px;
-  padding: clamp(8px, 1vw, 14px);
-  border-radius: clamp(20px, 2.4vw, 30px);
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.9), transparent 52%),
-    linear-gradient(165deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.5));
-  box-shadow:
-    inset 0 0 0 1px var(--aw-sheen),
-    0 34px 60px -52px rgba(16, 17, 18, 0.5);
-  backdrop-filter: blur(14px);
+.aw-work {
+  padding-top: clamp(64px, 7vw, 100px);
 }
 
-:root[data-theme="dark"] .aw-bento {
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.1), transparent 52%),
-    linear-gradient(165deg, rgba(30, 32, 38, 0.9), rgba(16, 17, 22, 0.7));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 34px 60px -50px rgba(0, 0, 0, 0.8);
-}
-
-/* The board: 3 up, then 2 down, exactly the reference's rhythm. */
-.aw-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 14px);
-}
-
-.aw-bento-grid > * {
+.aw-fan-head {
   display: flex;
-  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
 }
 
-.aw-bento-grid > .aw-bento--md {
-  grid-column: span 2;
+.aw-fan-head .aw-lead {
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.aw-bento-grid > .aw-bento--lg {
-  grid-column: span 3;
+.aw-fan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
 }
 
-.aw-bento-row2 {
-  display: contents;
+.aw-fan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease;
 }
 
-/* ── The tile ────────────────────────────────────────────────────────── */
+.aw-fan-btn--dark {
+  background: #16161a;
+  color: #fff;
+}
 
-.aw-bn {
-  --bn-ink: #1d1b22;
-  --bn-ink-soft: rgba(29, 27, 34, 0.72);
-  --bn-ink-faint: rgba(29, 27, 34, 0.55);
-  --bn-glass: rgba(255, 255, 255, 0.72);
-  --bn-glass-line: rgba(255, 255, 255, 0.8);
+.aw-fan-btn--light {
+  background: var(--aw-solid);
+  color: var(--aw-ink);
+  box-shadow: inset 0 0 0 1px var(--aw-line-strong);
+}
+
+.aw-fan-btn:hover {
+  transform: translateY(-2px);
+}
+
+.aw-fan-btn--light:hover {
+  background: var(--aw-solid-2);
+}
+
+/* ── The row ─────────────────────────────────────────────────────────── */
+
+.aw-fan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+  margin-top: clamp(26px, 3vw, 40px);
+}
+
+/* the hero row runs into the section's own edge and is cut by it, the way the
+   reference lets the cards leave the frame */
+.aw-fan--hero {
+  margin-bottom: calc(-1 * clamp(50px, 6vw, 86px));
+  position: relative;
+  z-index: 1;
+}
+
+.aw-fan--hero .aw-fan-card {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  min-height: clamp(300px, 32vw, 410px);
+}
+
+.aw-fan--row {
+  margin-top: clamp(12px, 1.4vw, 18px);
+}
+
+/* ── The card ────────────────────────────────────────────────────────── */
+
+.aw-fan-card {
+  --fan-ink: #17161b;
+  --fan-soft: rgba(23, 22, 27, 0.66);
+  --fan-glass: rgba(255, 255, 255, 0.42);
+  --fan-edge: rgba(255, 255, 255, 0.55);
   --mx: 50%;
   --my: 0%;
   --rx: 0deg;
@@ -1922,438 +1960,33 @@ section[id] {
   --dy: 0px;
   position: relative;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 8px;
   min-width: 0;
+  min-height: clamp(280px, 30vw, 384px);
   overflow: hidden;
-  padding: 16px 16px 14px;
-  border-radius: clamp(16px, 1.6vw, 22px);
-  color: var(--bn-ink);
+  padding: clamp(12px, 1.2vw, 17px);
+  border-radius: clamp(14px, 1.5vw, 20px);
+  color: var(--fan-ink);
   text-decoration: none;
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-/* the cursor highlight: a soft bloom that tracks the pointer */
-.aw-bn-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    240px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.5),
-    rgba(255, 255, 255, 0) 62%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.aw-bn:hover .aw-bn-sheen {
-  opacity: 1;
-}
-
-.aw-bn:hover {
-  box-shadow:
-    inset 0 0 0 1px var(--bn-glass-line),
-    0 28px 46px -30px rgba(16, 17, 18, 0.42);
-}
-
-.aw-bn:focus-visible {
-  outline: 2px solid var(--aw-ink);
-  outline-offset: 3px;
-}
-
-/* Copy sits above the mock, and lifts a hair toward the reader */
-.aw-bn-copy {
-  position: relative;
-  z-index: 2;
+/* The grid cell rises; the card inside stays free to lean. A `both`-filled
+   animation on the card itself would pin its transform forever. */
+.aw-fan-cell {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 7px;
   min-width: 0;
-  max-width: 34ch;
-  transform: translateZ(18px);
+  animation: aw-fan-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--fan-i, 0) * 80ms);
 }
 
-.aw-bn-meta {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bn-ink-faint);
-}
-
-.aw-bn-index {
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--bn-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-bn-cat {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.aw-bn-title {
-  margin: 0;
-  font-size: clamp(19px, 1.7vw, 25px);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-}
-
-.aw-bn--md .aw-bn-title {
-  font-size: clamp(17px, 1.4vw, 21px);
-}
-
-.aw-bn-sum {
-  margin: 0;
-  color: var(--bn-ink-soft);
-  font-size: 11.5px;
-  line-height: 1.5;
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-
-.aw-bn--lg .aw-bn-sum {
-  -webkit-line-clamp: 4;
-  max-width: 46ch;
-}
-
-.aw-bn-foot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 2px;
-}
-
-.aw-bn-year {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bn-ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-bn-of {
-  opacity: 0.62;
-}
-
-.aw-bn-go {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: var(--bn-glass);
-  box-shadow: inset 0 0 0 1px var(--bn-glass-line);
-  color: inherit;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
-}
-
-.aw-bn:hover .aw-bn-go {
-  transform: translate(2px, -2px) scale(1.06);
-  background: rgba(255, 255, 255, 0.95);
-}
-
-/* ── The mock inside the tile ────────────────────────────────────────── */
-
-.aw-bn-mock {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 7px;
-  margin-top: auto;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--bn-glass);
-  box-shadow:
-    inset 0 0 0 1px var(--bn-glass-line),
-    0 14px 26px -22px rgba(16, 17, 18, 0.5);
-  /* parallax: the mock drifts opposite the copy, on its own spring */
-  transform: translate3d(var(--dx), var(--dy), 26px);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-}
-
-.aw-bn-mock-top,
-.aw-bn-board-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bn-ink-faint);
-}
-
-.aw-bn-mock-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.5;
-}
-
-.aw-bn-mock-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.aw-bn-mock-live {
-  margin-left: auto;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.66);
-  color: var(--bn-ink);
-  font-size: 7.5px;
-  letter-spacing: 0.04em;
-}
-
-/* metric cells */
-.aw-bn-mock-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.aw-bn-mock-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 5px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.aw-bn-mock-cell strong {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-bn-mock-cell em {
-  font-size: 7px;
-  font-style: normal;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  color: var(--bn-ink-faint);
-}
-
-/* bars, seeded per project */
-.aw-bn-mock-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 2px;
-}
-
-.aw-bn-mock-bars span {
-  height: 4px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.28;
-  width: var(--w);
-  transform-origin: left center;
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-}
-
-.aw-bn:hover .aw-bn-mock-bars span {
-  opacity: 0.42;
-}
-
-/* the wide board: a chart of the project's own shape */
-.aw-bn-mock--board {
-  gap: 9px;
-}
-
-.aw-bn-board-chart {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 52px;
-  padding-top: 4px;
-}
-
-.aw-bn-board-chart span {
-  flex: 1;
-  height: var(--h);
-  border-radius: 4px 4px 2px 2px;
-  background: currentColor;
-  opacity: 0.24;
-  transform-origin: bottom center;
-  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.aw-bn--lg:hover .aw-bn-board-chart span {
-  opacity: 0.4;
-  transform: scaleY(1.06);
-}
-
-.aw-bn-board-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 8px;
-  letter-spacing: 0.03em;
-  color: var(--bn-ink-faint);
-}
-
-.aw-bn-board-foot strong {
-  color: var(--bn-ink);
-  font-weight: 600;
-}
-
-/* Wide tiles keep the same vertical order as the small ones — copy, then a
-   short mock band — so the board reads as one system. */
-.aw-bn--lg {
-  gap: 12px;
-  padding: 20px;
-  min-height: 300px;
-}
-
-.aw-bn--lg .aw-bn-copy {
-  max-width: 52ch;
-}
-
-.aw-bn--lg .aw-bn-sum {
-  -webkit-line-clamp: 3;
-}
-
-/* ── Tones: the reference's pastels, raised slightly for type contrast ── */
-
-.aw-bn--lav {
-  background: linear-gradient(160deg, #e9d4ff 0%, #d3b4fb 58%, #b894f5 100%);
-}
-
-.aw-bn--blue {
-  background: linear-gradient(160deg, #d0ecff 0%, #aedcfb 58%, #7fc7f0 100%);
-}
-
-.aw-bn--peach {
-  background: linear-gradient(160deg, #ffe2cd 0%, #ffcaa6 58%, #ffaf80 100%);
-}
-
-.aw-bn--green {
-  background: linear-gradient(160deg, #e2fbc8 0%, #c6f0a0 58%, #a3e677 100%);
-}
-
-.aw-bn--dark {
-  --bn-ink: #f5f3fb;
-  --bn-ink-soft: rgba(245, 243, 251, 0.78);
-  --bn-ink-faint: rgba(245, 243, 251, 0.58);
-  --bn-glass: rgba(255, 255, 255, 0.12);
-  --bn-glass-line: rgba(255, 255, 255, 0.2);
-  background:
-    radial-gradient(96% 120% at 88% -8%, rgba(150, 120, 255, 0.56), transparent 58%),
-    linear-gradient(158deg, #211d33 0%, #2a2145 52%, #15131d 100%);
-}
-
-.aw-bn--dark .aw-bn-index,
-.aw-bn--dark .aw-bn-mock-cell,
-.aw-bn--dark .aw-bn-mock-live {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-/* ── Case-study header: the same object, facts rather than a mock ────── */
-
-.aw-bn--case {
-  gap: 12px;
-  padding: 18px;
-}
-
-.aw-bn--case .aw-bn-copy {
-  flex: none;
-  max-width: none;
-  transform: none;
-}
-
-.aw-bn--case .aw-bn-mock {
-  flex: 1;
-  justify-content: flex-end;
-  transform: none;
-}
-
-.aw-bn--case .aw-bn-foot {
-  margin-top: auto;
-}
-
-.aw-bn-facts {
-  display: grid;
-  gap: 7px;
-  margin: 8px 0 0;
-}
-
-.aw-bn-facts div {
-  display: grid;
-  gap: 1px;
-}
-
-.aw-bn-facts dt {
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bn-ink-faint);
-}
-
-.aw-bn-facts dd {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--bn-ink-soft);
-}
-
-.aw-bn-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--bn-glass);
-  box-shadow: inset 0 0 0 1px var(--bn-glass-line);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bn-ink);
-}
-
-/* ── Entrance: staggered rise, staggered settle ──────────────────────── */
-
-/* The entrance moves a wrapper, so the tile keeps full control of its own
-   transform for the pointer lean. (A `both`-filled animation would otherwise
-   pin the tile's transform and silently kill the tilt.) */
-@keyframes aw-bn-in {
+@keyframes aw-fan-in {
   from {
     opacity: 0;
-    transform: translateY(26px) scale(0.985);
+    transform: translateY(30px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -2361,105 +1994,250 @@ section[id] {
   }
 }
 
-.aw-bn-rise {
+.aw-fan-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.aw-fan-card:hover .aw-fan-sheen {
+  opacity: 1;
+}
+
+.aw-fan-card:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--fan-edge),
+    0 30px 50px -34px rgba(16, 17, 18, 0.55);
+}
+
+.aw-fan-card:focus-visible {
+  outline: 2px solid var(--aw-ink);
+  outline-offset: 3px;
+}
+
+/* ── Copy ────────────────────────────────────────────────────────────── */
+
+.aw-fan-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transform: translateZ(20px);
+}
+
+.aw-fan-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--fan-soft);
+}
+
+.aw-fan-index {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--fan-glass);
+  color: var(--fan-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-fan-cat {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-fan-title {
+  margin: 0;
+  font-size: clamp(15px, 1.28vw, 19px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+}
+
+.aw-fan-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.aw-fan-year {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--fan-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-fan-go {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--fan-glass);
+  box-shadow: inset 0 0 0 1px var(--fan-edge);
+  color: var(--fan-ink);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.aw-fan-card:hover .aw-fan-go {
+  transform: translate(2px, -2px) scale(1.07);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* ── The plinth and its emblem ───────────────────────────────────────── */
+
+.aw-fan-emblem {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
-  min-width: 0;
-  animation: aw-bn-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--bn-i, 0) * 70ms);
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  margin-top: 8px;
+  /* the emblem drifts on its own plane, opposite the copy */
+  transform: translate3d(var(--dx), var(--dy), 34px);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────── */
-
-@media (max-width: 1000px) {
-  .aw-bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* halves and wide tiles both take a column, filling every cell cleanly */
-  .aw-bento-grid > .aw-bento--md,
-  .aw-bento-grid > .aw-bento--lg {
-    grid-column: span 1;
-  }
+/* the block the emblem is cut from — a raised slab, not a flat panel */
+.aw-fan-plinth {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.16 / 1;
+  border-radius: 14px;
+  background:
+    linear-gradient(168deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 52%),
+    rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -14px 26px -18px rgba(0, 0, 0, 0.36),
+    0 18px 30px -24px rgba(16, 17, 18, 0.5);
 }
 
-@media (max-width: 760px) {
-  .aw-bento {
-    padding: 9px;
-    border-radius: 20px;
-  }
-
-  .aw-bn {
-    transform: none !important;
-  }
-
-  .aw-bn-mock {
-    transform: none !important;
-  }
+.aw-fan-emblem-svg {
+  width: 82%;
+  height: 82%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 12px rgba(16, 17, 18, 0.22));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (max-width: 560px) {
-  /* a phone gets one tile per line: two 160px columns would crush the copy */
-  .aw-bento-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .aw-bento-grid > .aw-bento--md,
-  .aw-bento-grid > .aw-bento--lg {
-    grid-column: span 1;
-  }
-
-  .aw-bn--lg,
-  .aw-bn--case {
-    flex-direction: column;
-  }
-
-  .aw-bn-sum {
-    -webkit-line-clamp: 4;
-  }
+.aw-fan-card:hover .aw-fan-emblem-svg {
+  transform: scale(1.06);
 }
 
-/* ── Reduced motion: no lean, no parallax, no entrance drift ──────────── */
-
-@media (prefers-reduced-motion: reduce) {
-  .aw-bn-rise {
-    animation: none;
-  }
-
-  .aw-bn {
-    transform: none;
-    transition: box-shadow 0.2s ease;
-  }
-
-  .aw-bn-mock,
-  .aw-bn-mock-bars span,
-  .aw-bn-board-chart span,
-  .aw-bn-go {
-    transform: none !important;
-    transition: none;
-  }
-
-  .aw-bn-sheen {
-    display: none;
-  }
-
-  .aw-bn-board-chart span,
-  .aw-bn-mock-bars span {
-    opacity: 0.4;
-  }
+/* the big ghosted number in the corner, as a shelf mark */
+.aw-fan-count {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  z-index: 2;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.62);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
-.aw-index-head {
+.aw-fan-count span {
+  font-size: 0.5em;
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+
+/* ── Tones: the reference's saturated blocks ─────────────────────────── */
+
+.aw-fan-card--pink {
+  background: linear-gradient(168deg, #f7c9e6 0%, #f0a9d4 58%, #e28fc2 100%);
+}
+
+.aw-fan-card--blue {
+  --fan-ink: #101a2e;
+  --fan-soft: rgba(16, 26, 46, 0.62);
+  background: linear-gradient(168deg, #93b4f2 0%, #7a93dd 58%, #6379c9 100%);
+}
+
+.aw-fan-card--sage {
+  --fan-ink: #17251a;
+  --fan-soft: rgba(23, 37, 26, 0.6);
+  background: linear-gradient(168deg, #cfe3c8 0%, #b4cdb0 58%, #9bbf98 100%);
+}
+
+.aw-fan-card--purple {
+  --fan-ink: #f4eefe;
+  --fan-soft: rgba(244, 238, 254, 0.74);
+  --fan-glass: rgba(255, 255, 255, 0.2);
+  --fan-edge: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(168deg, #8b5cc4 0%, #7142ad 58%, #5d3491 100%);
+}
+
+.aw-fan-card--red {
+  --fan-ink: #fff0ec;
+  --fan-soft: rgba(255, 240, 236, 0.76);
+  --fan-glass: rgba(255, 255, 255, 0.2);
+  --fan-edge: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(168deg, #cf4030 0%, #ba2b1b 58%, #9b2113 100%);
+}
+
+.aw-fan-card--gold {
+  --fan-ink: #2b2606;
+  --fan-soft: rgba(43, 38, 6, 0.62);
+  background: linear-gradient(168deg, #e6dd6b 0%, #dad144 58%, #c2b930 100%);
+}
+
+.aw-fan-card--orange {
+  --fan-ink: #2c1508;
+  --fan-soft: rgba(44, 21, 8, 0.64);
+  background: linear-gradient(168deg, #f0834a 0%, #da6520 58%, #bd5115 100%);
+}
+
+.aw-fan-card--ink {
+  --fan-ink: #f3f2f7;
+  --fan-soft: rgba(243, 242, 247, 0.7);
+  --fan-glass: rgba(255, 255, 255, 0.16);
+  --fan-edge: rgba(255, 255, 255, 0.26);
+  background:
+    radial-gradient(96% 120% at 86% -10%, rgba(150, 124, 255, 0.5), transparent 58%),
+    linear-gradient(168deg, #24212f 0%, #1b1826 58%, #121019 100%);
+}
+
+/* ── Sub-head above the lower rows ───────────────────────────────────── */
+
+.aw-fan-sub-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin: clamp(52px, 6vw, 74px) 0 24px;
-  padding-top: 30px;
+  margin: clamp(52px, 6vw, 76px) 0 0;
+  padding-top: 26px;
   border-top: 1px solid var(--aw-line);
 }
 
-.aw-index-title {
+.aw-fan-sub-title {
   margin: 11px 0 0;
   font-size: clamp(28px, 3.2vw, 42px);
   font-weight: 500;
@@ -2467,7 +2245,7 @@ section[id] {
   letter-spacing: -0.045em;
 }
 
-.aw-index-count {
+.aw-fan-sub-count {
   margin: 0 0 4px;
   color: var(--aw-faint);
   font-size: 9px;
@@ -2476,6 +2254,188 @@ section[id] {
   text-transform: uppercase;
   white-space: nowrap;
 }
+
+/* ── Case-study header card ──────────────────────────────────────────── */
+
+.aw-fan-card--header {
+  gap: 14px;
+  min-height: 0;
+  padding: 18px;
+  border-radius: 18px;
+  color: #f4f2fb;
+  background:
+    radial-gradient(96% 120% at 88% -8%, rgba(150, 120, 255, 0.46), transparent 58%),
+    linear-gradient(168deg, #241f33 0%, #1d1829 58%, #14111d 100%);
+  animation: none;
+  transform: none;
+}
+
+.aw-fan-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #f4f2fb;
+}
+
+.aw-fan-facts {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0;
+}
+
+.aw-fan-facts div {
+  display: grid;
+  gap: 1px;
+}
+
+.aw-fan-facts dt {
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 251, 0.56);
+}
+
+.aw-fan-facts dd {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(244, 242, 251, 0.84);
+}
+
+.aw-fan-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aw-fan-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: auto;
+}
+
+.aw-fan-metrics span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 7px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+.aw-fan-metrics strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-fan-metrics em {
+  font-size: 7px;
+  font-style: normal;
+  line-height: 1.25;
+  color: rgba(244, 242, 251, 0.62);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .aw-fan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .aw-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .aw-fan-card {
+    min-height: 250px;
+    transform: none !important;
+  }
+
+  .aw-fan-emblem {
+    transform: none !important;
+  }
+
+  .aw-fan-count {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 520px) {
+  .aw-fan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aw-fan-cell {
+    display: flex;
+  }
+
+  .aw-fan-card {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .aw-fan-plinth {
+    aspect-ratio: 1.9 / 1;
+  }
+
+  .aw-fan-title {
+    font-size: 17px;
+  }
+
+  .aw-fan-sub-head {
+    display: block;
+  }
+
+  .aw-fan-sub-count {
+    margin-top: 10px;
+    text-align: left;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-fan-cell {
+    animation: none;
+  }
+
+  .aw-fan-card {
+    transform: none;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .aw-fan-emblem,
+  .aw-fan-emblem-svg,
+  .aw-fan-go,
+  .aw-fan-btn {
+    transform: none !important;
+    transition: none;
+  }
+
+  .aw-fan-sheen {
+    display: none;
+  }
+}
+
 
 
 /* ── Skills ─────────────────────────────────────────────────────────── */
@@ -3749,15 +3709,6 @@ section[id] {
 }
 
 @media (max-width: 700px) {
-
-  .aw-index-head {
-    display: block;
-  }
-
-  .aw-index-count {
-    margin-top: 10px;
-    text-align: left;
-  }
 
   .aw-skill-groups {
     grid-template-columns: 1fr;
