@@ -1251,154 +1251,577 @@ section[id] {
 }
 
 /* About */
+/* ── Profile bento ───────────────────────────────────────────────────────
+   After the reference: a warm shell holding a four-column grid of white
+   cards. Every card opens with a small grey chip, is mostly air, and puts
+   its copy at the bottom. One dark card anchors the corner.
+
+   Motion stays quiet — a short rise per card, a lift on hover — so the board
+   reads as a still object rather than a set of widgets. */
+
 .aw-about {
-  padding: clamp(74px, 8vw, 120px) 0;
+  padding: clamp(64px, 7vw, 104px) 0;
 }
 
-.aw-about-grid {
+/* the shell */
+.aw-profile {
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  align-items: start;
-  gap: clamp(34px, 5vw, 72px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 0.9vw, 12px);
+  padding: clamp(10px, 1.2vw, 16px);
+  border-radius: clamp(22px, 2.4vw, 32px);
+  background: var(--aw-pc-shell);
+  box-shadow:
+    inset 0 0 0 1px var(--aw-pc-shell-line),
+    0 30px 60px -52px rgba(16, 17, 18, 0.4);
 }
 
-.aw-about-copy .aw-h2 {
-  max-width: 500px;
+:root {
+  --aw-pc-shell: #f2f1ec;
+  --aw-pc-shell-line: rgba(16, 17, 18, 0.05);
+  --aw-pc-card: #ffffff;
+  --aw-pc-chip: #ececea;
+  --aw-pc-ink: #17171a;
+  --aw-pc-muted: #82827f;
 }
 
-.aw-about-copy p {
-  max-width: 490px;
-  margin: 16px 0 0;
-  color: var(--aw-muted);
-  font-size: 14.5px;
-  line-height: 1.55;
+:root[data-theme="dark"] {
+  --aw-pc-shell: #16171a;
+  --aw-pc-shell-line: rgba(255, 255, 255, 0.07);
+  --aw-pc-card: #1e1f23;
+  --aw-pc-chip: #2a2b30;
+  --aw-pc-ink: #f2f2f4;
+  --aw-pc-muted: #8d8d92;
 }
 
-.aw-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
-}
+/* ── The card ────────────────────────────────────────────────────────── */
 
-.aw-fact {
-  padding: 7px 10px;
-  border: 1px solid var(--aw-line);
-  border-radius: 999px;
-  color: var(--aw-ink-64);
-  font-size: 10px;
-  line-height: 1;
-}
-
-.aw-about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  margin-top: 26px;
-}
-
-.aw-about-actions .aw-btn {
-  margin-top: 0;
-}
-
-.aw-about-panel {
+.aw-pc {
   position: relative;
-  overflow: hidden;
-  padding: clamp(20px, 2.5vw, 28px);
-  border-radius: 22px;
-  background:
-    radial-gradient(90% 80% at 2% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
-    linear-gradient(135deg, #efe7ff 0%, #e2efff 52%, #ffeedf 100%);
-}
-
-.aw-panel-top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  min-height: clamp(132px, 13.5vw, 172px);
+  padding: clamp(12px, 1.2vw, 16px);
+  border-radius: clamp(14px, 1.5vw, 20px);
+  background: var(--aw-pc-card);
+  color: var(--aw-pc-ink);
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.03);
+  text-decoration: none;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.aw-panel-brand {
+.aw-pc:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 4px rgba(16, 17, 18, 0.04),
+    0 18px 30px -22px rgba(16, 17, 18, 0.28);
+}
+
+/* the grey chip that opens each card */
+.aw-pc-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--aw-pc-chip);
+  color: var(--aw-pc-ink);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.aw-pc-chip--glass {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* copy pushed to the foot of the card */
+.aw-pc-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+}
+
+.aw-pc-big {
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.aw-pc-mid {
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.aw-pc-sub {
+  margin: 0;
+  color: var(--aw-pc-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.aw-pc-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 3px;
+  margin-top: 6px;
+  color: var(--aw-pc-ink);
+  font-size: 9.5px;
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.aw-pc-link:hover {
+  opacity: 1;
+}
+
+/* ── Identity card ───────────────────────────────────────────────────── */
+
+.aw-pc--identity {
+  grid-column: span 2;
+  grid-row: span 2;
+  gap: 14px;
+  padding: clamp(16px, 1.6vw, 22px);
+  min-height: clamp(280px, 29vw, 366px);
+}
+
+.aw-pc-id {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.aw-pc-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--aw-pc-chip);
+  box-shadow: inset 0 0 0 1px rgba(16, 17, 18, 0.06);
+}
+
+.aw-pc-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* sits under the photo, so it shows whenever the image cannot load */
+.aw-pc-monogram {
+  color: var(--aw-pc-ink);
+  font-size: 10px;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.62;
+}
+
+.aw-pc-name {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.aw-panel-brand svg {
-  color: var(--aw-purple);
+.aw-pc-role {
+  margin: 1px 0 0;
+  color: var(--aw-pc-muted);
+  font-size: 9.5px;
+  line-height: 1.2;
 }
 
-.aw-panel-badge {
-  padding: 5px 8px;
+.aw-pc-lead {
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(17px, 1.75vw, 24px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.aw-pc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 10px;
   border-radius: 999px;
-  background: var(--aw-sheen);
-  color: var(--aw-ink-58);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.aw-panel-quote {
-  max-width: 330px;
-  margin: 28px 0 0;
-  font-size: clamp(25px, 2.6vw, 34px);
-  font-weight: 500;
-  line-height: 1.03;
-  letter-spacing: -0.045em;
-}
-
-.aw-panel-quote .aw-italic {
-  font-size: 1.04em;
-}
-
-.aw-process-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-  margin-top: 24px;
-}
-
-.aw-process-card {
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--aw-sheen);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-}
-
-.aw-process-num {
-  color: var(--aw-ink-36);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-}
-
-.aw-process-title {
-  margin: 13px 0 0;
-  font-size: 14px;
+  background: var(--aw-pc-chip);
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1;
+}
+
+.aw-pc-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #34c759;
+  box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.18);
+}
+
+/* ── Selected works: the wide strip with a browser-ish preview ───────── */
+
+.aw-pc--works {
+  grid-column: span 2;
+  min-height: clamp(172px, 17.5vw, 222px);
+  gap: 8px;
+}
+
+.aw-pc-strip {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+  margin-bottom: 2px;
+  padding: 7px;
+  border-radius: 11px;
+  background: var(--aw-pc-chip);
+}
+
+.aw-pc-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 6px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.06);
+}
+
+:root[data-theme="dark"] .aw-pc-shot {
+  background: #26272c;
+}
+
+.aw-pc-shot-bar {
+  display: flex;
+  gap: 2px;
+}
+
+.aw-pc-shot-bar i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.aw-pc-shot-title {
+  overflow: hidden;
+  color: var(--aw-pc-ink);
+  font-size: 7.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-pc-shot-metrics {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.aw-pc-shot-metrics span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.aw-pc-shot-metrics strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--aw-pc-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.aw-pc-shot-metrics em {
+  overflow: hidden;
+  color: var(--aw-pc-muted);
+  font-size: 6px;
+  font-style: normal;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* a hint of each project's tint on the shot's top edge */
+.aw-pc-shot--lav { box-shadow: inset 0 2px 0 #c1a5ff, 0 1px 2px rgba(16,17,18,0.06); }
+.aw-pc-shot--blue { box-shadow: inset 0 2px 0 #9dc9ff, 0 1px 2px rgba(16,17,18,0.06); }
+.aw-pc-shot--green { box-shadow: inset 0 2px 0 #b2e096, 0 1px 2px rgba(16,17,18,0.06); }
+.aw-pc-shot--peach { box-shadow: inset 0 2px 0 #ffb885, 0 1px 2px rgba(16,17,18,0.06); }
+.aw-pc-shot--dark { box-shadow: inset 0 2px 0 #8f7bff, 0 1px 2px rgba(16,17,18,0.06); }
+
+/* ── Tools ───────────────────────────────────────────────────────────── */
+
+.aw-pc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.aw-pc-tools span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--aw-pc-chip);
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+/* ── Elsewhere ───────────────────────────────────────────────────────── */
+
+.aw-pc-socials {
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  gap: 5px;
+}
+
+.aw-pc-social {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--aw-pc-chip);
+  color: var(--aw-pc-ink);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+}
+
+.aw-pc-social:hover {
+  transform: translateY(-2px);
+  background: var(--aw-pc-ink);
+  color: var(--aw-pc-card);
+}
+
+/* ── Contact: the dark anchor ────────────────────────────────────────── */
+
+.aw-pc--contact {
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 88% 0%, rgba(70, 110, 210, 0.35), transparent 62%),
+    linear-gradient(150deg, #141c30 0%, #0c1120 52%, #070a12 100%);
+  color: #fff;
+  box-shadow: 0 10px 26px -20px rgba(10, 15, 30, 0.8);
+}
+
+.aw-pc-contact-glow {
+  position: absolute;
+  /* one soft diagonal band sweeping across the lower half */
+  inset: auto -10% -18% -10%;
+  height: 78%;
+  border-radius: 40% 60% 45% 55% / 60% 45% 55% 40%;
+  background: linear-gradient(
+    104deg,
+    rgba(255, 122, 47, 0) 6%,
+    rgba(255, 150, 60, 0.85) 24%,
+    rgba(255, 210, 63, 0.9) 38%,
+    rgba(75, 224, 138, 0.8) 52%,
+    rgba(63, 169, 255, 0.85) 68%,
+    rgba(155, 107, 255, 0.7) 82%,
+    rgba(155, 107, 255, 0) 96%
+  );
+  filter: blur(22px) saturate(1.2);
+  opacity: 0.8;
+  transform: rotate(-6deg);
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.aw-pc--contact:hover .aw-pc-contact-glow {
+  opacity: 1;
+  transform: rotate(-3deg) scale(1.03);
+}
+
+.aw-pc-contact-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aw-pc-contact-title {
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 500;
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
-.aw-process-body {
-  margin: 6px 0 0;
-  color: var(--aw-ink-56);
-  font-size: 10.5px;
-  line-height: 1.35;
+.aw-pc-contact-go {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.aw-panel-link {
+.aw-pc--contact:hover .aw-pc-contact-go {
+  transform: translate(2px, -2px) scale(1.06);
+}
+
+/* ── Foot line under the shell ───────────────────────────────────────── */
+
+.aw-profile-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 4px;
+  color: var(--aw-faint);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.aw-profile-foot span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  font-size: 11px;
-  font-weight: 500;
+  gap: 5px;
+}
+
+/* ── Entrance ────────────────────────────────────────────────────────── */
+
+@keyframes aw-pc-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aw-profile > * {
+  animation: aw-pc-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aw-profile > :nth-child(1) { animation-delay: 0ms; }
+.aw-profile > :nth-child(2) { animation-delay: 55ms; }
+.aw-profile > :nth-child(3) { animation-delay: 110ms; }
+.aw-profile > :nth-child(4) { animation-delay: 165ms; }
+.aw-profile > :nth-child(5) { animation-delay: 220ms; }
+.aw-profile > :nth-child(6) { animation-delay: 275ms; }
+.aw-profile > :nth-child(7) { animation-delay: 330ms; }
+.aw-profile > :nth-child(8) { animation-delay: 385ms; }
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .aw-profile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aw-pc--identity {
+    grid-column: span 2;
+    grid-row: auto;
+    min-height: 0;
+  }
+
+  .aw-pc--works {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .aw-profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aw-pc--identity,
+  .aw-pc--works {
+    grid-column: span 1;
+  }
+
+  .aw-pc {
+    min-height: 0;
+  }
+
+  .aw-pc-lead {
+    max-width: none;
+    font-size: 19px;
+  }
+
+  /* on a phone the three shots stack full-width so the figures stay legible */
+  .aw-pc-strip {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .aw-pc-shot {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+  }
+
+  .aw-pc-shot-title {
+    flex: 1;
+    font-size: 8.5px;
+  }
+
+  .aw-pc-shot-metrics {
+    margin-top: 0;
+  }
+
+  .aw-pc-shot-metrics em {
+    display: none;
+  }
+
+  .aw-pc-socials {
+    grid-template-columns: repeat(4, 34px);
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-profile > * {
+    animation: none;
+  }
+
+  .aw-pc,
+  .aw-pc-social,
+  .aw-pc-contact-glow,
+  .aw-pc-contact-go {
+    transform: none !important;
+    transition: none;
+  }
 }
 
 /* Trust */
@@ -3516,14 +3939,6 @@ section[id] {
     gap: 30px;
   }
 
-  .aw-facts {
-    gap: 6px;
-  }
-
-  .aw-process-grid {
-    grid-template-columns: 1fr;
-  }
-
   .aw-trust-grid {
     gap: 26px;
   }
@@ -3985,13 +4400,6 @@ section[id] {
   background:
     radial-gradient(60% 75% at 90% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
     linear-gradient(120deg, #141d2c 0%, #1e1830 47%, #2a2117 100%);
-}
-
-:root[data-theme="dark"] .aw-process-card,
-:root[data-theme="dark"] .aw-panel-badge {
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: none;
-  color: var(--aw-ink-58);
 }
 
 :root[data-theme="dark"] .aw-cta-bar {
