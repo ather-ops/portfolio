@@ -1283,6 +1283,9 @@ section[id] {
   --aw-pc-chip: #ececea;
   --aw-pc-ink: #17171a;
   --aw-pc-muted: #82827f;
+  --aw-pc-card-line: rgba(16, 17, 18, 0.055);
+  --aw-pc-chip-strong: #e2e2df;
+  --aw-pc-sheen: rgba(16, 17, 18, 0.035);
 }
 
 :root[data-theme="dark"] {
@@ -1292,6 +1295,9 @@ section[id] {
   --aw-pc-chip: #2a2b30;
   --aw-pc-ink: #f2f2f4;
   --aw-pc-muted: #8d8d92;
+  --aw-pc-card-line: rgba(255, 255, 255, 0.075);
+  --aw-pc-chip-strong: #35363c;
+  --aw-pc-sheen: rgba(255, 255, 255, 0.05);
 }
 
 /* ── The card ────────────────────────────────────────────────────────── */
@@ -1479,104 +1485,6 @@ section[id] {
   box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.18);
 }
 
-/* ── Selected works: the wide strip with a browser-ish preview ───────── */
-
-.aw-pc--works {
-  grid-column: span 2;
-  min-height: clamp(172px, 17.5vw, 222px);
-  gap: 8px;
-}
-
-.aw-pc-strip {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  min-height: 0;
-  margin-bottom: 2px;
-  padding: 7px;
-  border-radius: 11px;
-  background: var(--aw-pc-chip);
-}
-
-.aw-pc-shot {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  padding: 7px 6px;
-  border-radius: 7px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(16, 17, 18, 0.06);
-}
-
-:root[data-theme="dark"] .aw-pc-shot {
-  background: #26272c;
-}
-
-.aw-pc-shot-bar {
-  display: flex;
-  gap: 2px;
-}
-
-.aw-pc-shot-bar i {
-  width: 3px;
-  height: 3px;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.22;
-}
-
-.aw-pc-shot-title {
-  overflow: hidden;
-  color: var(--aw-pc-ink);
-  font-size: 7.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.aw-pc-shot-metrics {
-  display: flex;
-  gap: 6px;
-  margin-top: auto;
-}
-
-.aw-pc-shot-metrics span {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.aw-pc-shot-metrics strong {
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--aw-pc-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-pc-shot-metrics em {
-  overflow: hidden;
-  color: var(--aw-pc-muted);
-  font-size: 6px;
-  font-style: normal;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* a hint of each project's tint on the shot's top edge */
-.aw-pc-shot--lav { box-shadow: inset 0 2px 0 #c1a5ff, 0 1px 2px rgba(16,17,18,0.06); }
-.aw-pc-shot--blue { box-shadow: inset 0 2px 0 #9dc9ff, 0 1px 2px rgba(16,17,18,0.06); }
-.aw-pc-shot--green { box-shadow: inset 0 2px 0 #b2e096, 0 1px 2px rgba(16,17,18,0.06); }
-.aw-pc-shot--peach { box-shadow: inset 0 2px 0 #ffb885, 0 1px 2px rgba(16,17,18,0.06); }
-.aw-pc-shot--dark { box-shadow: inset 0 2px 0 #8f7bff, 0 1px 2px rgba(16,17,18,0.06); }
-
 /* ── Tools ───────────────────────────────────────────────────────────── */
 
 .aw-pc-tools {
@@ -1618,6 +1526,11 @@ section[id] {
   transform: translateY(-2px);
   background: var(--aw-pc-ink);
   color: var(--aw-pc-card);
+}
+
+/* the story card takes the slack so the bottom band closes with no hole */
+.aw-pc--story {
+  grid-column: span 3;
 }
 
 /* ── Contact: the dark anchor ────────────────────────────────────────── */
@@ -1752,7 +1665,7 @@ section[id] {
     min-height: 0;
   }
 
-  .aw-pc--works {
+  .aw-pc--story {
     grid-column: span 2;
   }
 }
@@ -1763,7 +1676,7 @@ section[id] {
   }
 
   .aw-pc--identity,
-  .aw-pc--works {
+  .aw-pc--story {
     grid-column: span 1;
   }
 
@@ -1774,33 +1687,6 @@ section[id] {
   .aw-pc-lead {
     max-width: none;
     font-size: 19px;
-  }
-
-  /* on a phone the three shots stack full-width so the figures stay legible */
-  .aw-pc-strip {
-    flex: none;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 5px;
-  }
-
-  .aw-pc-shot {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 8px;
-  }
-
-  .aw-pc-shot-title {
-    flex: 1;
-    font-size: 8.5px;
-  }
-
-  .aw-pc-shot-metrics {
-    margin-top: 0;
-  }
-
-  .aw-pc-shot-metrics em {
-    display: none;
   }
 
   .aw-pc-socials {
@@ -2274,401 +2160,257 @@ section[id] {
 }
 
 
-/* ── Work: the fan ────────────────────────────────────────────────────────
-   After the reference, the work lands as one fanned row of saturated cards
-   whose sculpted emblems sit on a shared plinth line, cropped where the
-   section ends. Quiet type above, one loud object per card.
+/* ── Work: simple white cards ────────────────────────────────────────────
+   The same object as the profile board — a white surface, a small grey chip,
+   the title, the summary, a quiet foot. No colour blocks, no emblems.
 
-   Motion is macOS-flavoured: the row eases outward from the centre on entry,
-   each card lifts and leans toward the pointer on a spring, and the emblem
-   drifts on its own plane. Everything collapses under reduced-motion. */
+   Motion is quiet: cards rise a little as they come in, lift on hover, and a
+   soft highlight follows the cursor. All of it off under reduced-motion. */
 
 .aw-work {
   padding-top: clamp(64px, 7vw, 100px);
 }
 
-.aw-fan-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  text-align: center;
-}
-
-.aw-fan-head .aw-lead {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.aw-fan-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.aw-fan-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 96px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease;
-}
-
-.aw-fan-btn--dark {
-  background: #16161a;
-  color: #fff;
-}
-
-.aw-fan-btn--light {
-  background: var(--aw-solid);
-  color: var(--aw-ink);
-  box-shadow: inset 0 0 0 1px var(--aw-line-strong);
-}
-
-.aw-fan-btn:hover {
-  transform: translateY(-2px);
-}
-
-.aw-fan-btn--light:hover {
-  background: var(--aw-solid-2);
-}
-
-/* ── The row ─────────────────────────────────────────────────────────── */
-
-.aw-fan {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(6px, 0.8vw, 12px);
-  margin-top: clamp(26px, 3vw, 40px);
-}
-
-/* the hero row runs into the section's own edge and is cut by it, the way the
-   reference lets the cards leave the frame */
-.aw-fan--hero {
-  margin-bottom: calc(-1 * clamp(50px, 6vw, 86px));
-  position: relative;
-  z-index: 1;
-}
-
-.aw-fan--hero .aw-fan-card {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  min-height: clamp(300px, 32vw, 410px);
-}
-
-.aw-fan--row {
-  margin-top: clamp(12px, 1.4vw, 18px);
+.aw-work-head .aw-lead {
+  max-width: 560px;
 }
 
 /* ── The card ────────────────────────────────────────────────────────── */
 
-.aw-fan-card {
-  --fan-ink: #17161b;
-  --fan-soft: rgba(23, 22, 27, 0.66);
-  --fan-glass: rgba(255, 255, 255, 0.42);
-  --fan-edge: rgba(255, 255, 255, 0.55);
+.aw-wc {
+  --wc-ink: var(--aw-ink);
+  --wc-muted: var(--aw-muted);
+  --wc-chip: var(--aw-pc-chip);
+  --wc-surface: var(--aw-pc-card);
   --mx: 50%;
   --my: 0%;
-  --rx: 0deg;
-  --ry: 0deg;
-  --dx: 0px;
-  --dy: 0px;
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: 8px;
   min-width: 0;
-  min-height: clamp(280px, 30vw, 384px);
-  overflow: hidden;
-  padding: clamp(12px, 1.2vw, 17px);
+  min-height: clamp(150px, 14vw, 176px);
+  padding: clamp(13px, 1.25vw, 17px);
   border-radius: clamp(14px, 1.5vw, 20px);
-  color: var(--fan-ink);
+  background: var(--wc-surface);
+  color: var(--wc-ink);
   text-decoration: none;
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-}
-
-/* The grid cell rises; the card inside stays free to lean. A `both`-filled
-   animation on the card itself would pin its transform forever. */
-.aw-fan-cell {
-  display: flex;
-  min-width: 0;
-  animation: aw-fan-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--fan-i, 0) * 80ms);
-}
-
-@keyframes aw-fan-in {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.aw-fan-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    220px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.42),
-    rgba(255, 255, 255, 0) 60%
-  );
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-.aw-fan-card:hover .aw-fan-sheen {
-  opacity: 1;
-}
-
-.aw-fan-card:hover {
   box-shadow:
-    inset 0 0 0 1px var(--fan-edge),
-    0 30px 50px -34px rgba(16, 17, 18, 0.55);
+    inset 0 0 0 1px var(--aw-pc-card-line),
+    0 1px 2px rgba(16, 17, 18, 0.03);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.aw-fan-card:focus-visible {
+.aw-wc:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px var(--aw-pc-card-line),
+    0 2px 4px rgba(16, 17, 18, 0.04),
+    0 20px 32px -24px rgba(16, 17, 18, 0.28);
+}
+
+.aw-wc:focus-visible {
   outline: 2px solid var(--aw-ink);
   outline-offset: 3px;
 }
 
-/* ── Copy ────────────────────────────────────────────────────────────── */
+/* the soft highlight that follows the pointer */
+.aw-wc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    200px circle at var(--mx) var(--my),
+    var(--aw-pc-sheen),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
 
-.aw-fan-copy {
+.aw-wc:hover .aw-wc-sheen {
+  opacity: 1;
+}
+
+/* the grey chip, as on the profile cards */
+.aw-wc-chip {
   position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  transform: translateZ(20px);
+  z-index: 1;
+  align-self: flex-start;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--wc-chip);
+  color: var(--wc-ink);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
 }
 
-.aw-fan-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 7.5px;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--fan-soft);
-}
-
-.aw-fan-index {
-  padding: 2px 5px;
-  border-radius: 4px;
-  background: var(--fan-glass);
-  color: var(--fan-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-fan-cat {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.aw-fan-title {
+.aw-wc-title {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font-size: clamp(15px, 1.28vw, 19px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-.aw-fan-foot {
+.aw-wc-sum {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--wc-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.aw-wc-foot {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 2px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
-.aw-fan-year {
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+.aw-wc-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--wc-muted);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--fan-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.aw-fan-go {
+.aw-wc-of {
+  opacity: 0.6;
+}
+
+.aw-wc-sep {
+  opacity: 0.4;
+}
+
+.aw-wc-go {
   display: grid;
   place-items: center;
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background: var(--fan-glass);
-  box-shadow: inset 0 0 0 1px var(--fan-edge);
-  color: var(--fan-ink);
+  background: var(--wc-chip);
+  color: var(--wc-ink);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
 }
 
-.aw-fan-card:hover .aw-fan-go {
-  transform: translate(2px, -2px) scale(1.07);
-  background: rgba(255, 255, 255, 0.72);
+.aw-wc:hover .aw-wc-go {
+  transform: translate(2px, -2px) scale(1.06);
+  background: var(--aw-pc-chip-strong);
 }
 
-/* ── The plinth and its emblem ───────────────────────────────────────── */
+/* ── Featured cards: taller, with the project's real metrics ─────────── */
 
-.aw-fan-emblem {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 0;
-  margin-top: 8px;
-  /* the emblem drifts on its own plane, opposite the copy */
-  transform: translate3d(var(--dx), var(--dy), 34px);
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+.aw-wc--featured {
+  min-height: clamp(210px, 21vw, 260px);
+  gap: 10px;
 }
 
-/* the block the emblem is cut from — a raised slab, not a flat panel */
-.aw-fan-plinth {
+.aw-wc--featured .aw-wc-title {
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+
+.aw-wc--featured .aw-wc-sum {
+  -webkit-line-clamp: 3;
+  font-size: 11px;
+}
+
+.aw-wc-metrics {
   display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1.16 / 1;
-  border-radius: 14px;
-  background:
-    linear-gradient(168deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 52%),
-    rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -14px 26px -18px rgba(0, 0, 0, 0.36),
-    0 18px 30px -24px rgba(16, 17, 18, 0.5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
-.aw-fan-emblem-svg {
-  width: 82%;
-  height: 82%;
-  overflow: visible;
-  filter: drop-shadow(0 10px 12px rgba(16, 17, 18, 0.22));
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+.aw-wc-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 7px;
+  border-radius: 9px;
+  background: var(--wc-chip);
 }
 
-.aw-fan-card:hover .aw-fan-emblem-svg {
-  transform: scale(1.06);
-}
-
-/* the big ghosted number in the corner, as a shelf mark */
-.aw-fan-count {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  z-index: 2;
-  font-size: clamp(22px, 2.2vw, 30px);
+.aw-wc-metrics strong {
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.06em;
-  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  pointer-events: none;
 }
 
-.aw-fan-count span {
-  font-size: 0.5em;
-  letter-spacing: 0;
-  opacity: 0.75;
+.aw-wc-metrics span {
+  color: var(--wc-muted);
+  font-size: 7.5px;
+  line-height: 1.25;
 }
 
-/* ── Tones: the reference's saturated blocks ─────────────────────────── */
+/* ── Grids ───────────────────────────────────────────────────────────── */
 
-.aw-fan-card--pink {
-  background: linear-gradient(168deg, #f7c9e6 0%, #f0a9d4 58%, #e28fc2 100%);
+.aw-work-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 0.9vw, 12px);
+  margin-top: clamp(24px, 2.6vw, 36px);
 }
 
-.aw-fan-card--blue {
-  --fan-ink: #101a2e;
-  --fan-soft: rgba(16, 26, 46, 0.62);
-  background: linear-gradient(168deg, #93b4f2 0%, #7a93dd 58%, #6379c9 100%);
+.aw-work-featured > *,
+.aw-work-grid > * {
+  display: flex;
+  min-width: 0;
 }
 
-.aw-fan-card--sage {
-  --fan-ink: #17251a;
-  --fan-soft: rgba(23, 37, 26, 0.6);
-  background: linear-gradient(168deg, #cfe3c8 0%, #b4cdb0 58%, #9bbf98 100%);
+.aw-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 0.9vw, 12px);
 }
 
-.aw-fan-card--purple {
-  --fan-ink: #f4eefe;
-  --fan-soft: rgba(244, 238, 254, 0.74);
-  --fan-glass: rgba(255, 255, 255, 0.2);
-  --fan-edge: rgba(255, 255, 255, 0.34);
-  background: linear-gradient(168deg, #8b5cc4 0%, #7142ad 58%, #5d3491 100%);
-}
+/* ── Sub-head ────────────────────────────────────────────────────────── */
 
-.aw-fan-card--red {
-  --fan-ink: #fff0ec;
-  --fan-soft: rgba(255, 240, 236, 0.76);
-  --fan-glass: rgba(255, 255, 255, 0.2);
-  --fan-edge: rgba(255, 255, 255, 0.34);
-  background: linear-gradient(168deg, #cf4030 0%, #ba2b1b 58%, #9b2113 100%);
-}
-
-.aw-fan-card--gold {
-  --fan-ink: #2b2606;
-  --fan-soft: rgba(43, 38, 6, 0.62);
-  background: linear-gradient(168deg, #e6dd6b 0%, #dad144 58%, #c2b930 100%);
-}
-
-.aw-fan-card--orange {
-  --fan-ink: #2c1508;
-  --fan-soft: rgba(44, 21, 8, 0.64);
-  background: linear-gradient(168deg, #f0834a 0%, #da6520 58%, #bd5115 100%);
-}
-
-.aw-fan-card--ink {
-  --fan-ink: #f3f2f7;
-  --fan-soft: rgba(243, 242, 247, 0.7);
-  --fan-glass: rgba(255, 255, 255, 0.16);
-  --fan-edge: rgba(255, 255, 255, 0.26);
-  background:
-    radial-gradient(96% 120% at 86% -10%, rgba(150, 124, 255, 0.5), transparent 58%),
-    linear-gradient(168deg, #24212f 0%, #1b1826 58%, #121019 100%);
-}
-
-/* ── Sub-head above the lower rows ───────────────────────────────────── */
-
-.aw-fan-sub-head {
+.aw-work-sub-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin: clamp(52px, 6vw, 76px) 0 0;
+  margin: clamp(46px, 5vw, 66px) 0 clamp(16px, 1.8vw, 22px);
   padding-top: 26px;
   border-top: 1px solid var(--aw-line);
 }
 
-.aw-fan-sub-title {
+.aw-work-sub-title {
   margin: 11px 0 0;
-  font-size: clamp(28px, 3.2vw, 42px);
+  font-size: clamp(26px, 3vw, 38px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
 
-.aw-fan-sub-count {
+.aw-work-sub-count {
   margin: 0 0 4px;
   color: var(--aw-faint);
   font-size: 9px;
@@ -2680,186 +2422,113 @@ section[id] {
 
 /* ── Case-study header card ──────────────────────────────────────────── */
 
-.aw-fan-card--header {
-  gap: 14px;
+.aw-wc--header {
   min-height: 0;
-  padding: 18px;
-  border-radius: 18px;
-  color: #f4f2fb;
-  background:
-    radial-gradient(96% 120% at 88% -8%, rgba(150, 120, 255, 0.46), transparent 58%),
-    linear-gradient(168deg, #241f33 0%, #1d1829 58%, #14111d 100%);
-  animation: none;
+  cursor: default;
+}
+
+.aw-wc--header:hover {
   transform: none;
 }
 
-.aw-fan-name {
-  display: block;
+.aw-wc--header .aw-wc-title {
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #f4f2fb;
 }
 
-.aw-fan-facts {
+.aw-wc-facts {
   display: grid;
   gap: 7px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
 }
 
-.aw-fan-facts div {
+.aw-wc-facts div {
   display: grid;
   gap: 1px;
 }
 
-.aw-fan-facts dt {
+.aw-wc-facts dt {
+  color: var(--aw-faint);
   font-size: 7.5px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: rgba(244, 242, 251, 0.56);
 }
 
-.aw-fan-facts dd {
+.aw-wc-facts dd {
   margin: 0;
+  color: var(--aw-ink-64);
   font-size: 10.5px;
   line-height: 1.4;
-  color: rgba(244, 242, 251, 0.84);
 }
 
-.aw-fan-brand {
+.aw-wc-brand {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  background: var(--wc-chip);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.aw-fan-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  margin-top: auto;
-}
-
-.aw-fan-metrics span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 7px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
-}
-
-.aw-fan-metrics strong {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-fan-metrics em {
-  font-size: 7px;
-  font-style: normal;
-  line-height: 1.25;
-  color: rgba(244, 242, 251, 0.62);
-}
-
 /* ── Responsive ──────────────────────────────────────────────────────── */
 
-@media (max-width: 1080px) {
-  .aw-fan {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .aw-fan {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .aw-fan-card {
-    min-height: 250px;
-    transform: none !important;
-  }
-
-  .aw-fan-emblem {
-    transform: none !important;
-  }
-
-  .aw-fan-count {
-    font-size: 26px;
-  }
-}
-
-@media (max-width: 520px) {
-  .aw-fan {
+@media (max-width: 980px) {
+  .aw-work-featured {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aw-fan-cell {
-    display: flex;
+  .aw-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .aw-work-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .aw-fan-card {
-    flex: 1;
+  .aw-wc,
+  .aw-wc--featured {
     min-height: 0;
-    min-width: 0;
   }
 
-  .aw-fan-plinth {
-    aspect-ratio: 1.9 / 1;
+  .aw-wc-sub-count {
+    white-space: normal;
   }
 
-  .aw-fan-title {
-    font-size: 17px;
-  }
-
-  .aw-fan-sub-head {
+  .aw-work-sub-head {
     display: block;
   }
 
-  .aw-fan-sub-count {
+  .aw-work-sub-count {
     margin-top: 10px;
     text-align: left;
+    white-space: normal;
   }
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .aw-fan-cell {
-    animation: none;
-  }
-
-  .aw-fan-card {
-    transform: none;
+  .aw-wc {
+    transform: none !important;
     transition: box-shadow 0.2s ease;
   }
 
-  .aw-fan-emblem,
-  .aw-fan-emblem-svg,
-  .aw-fan-go,
-  .aw-fan-btn {
+  .aw-wc-go {
     transform: none !important;
     transition: none;
   }
 
-  .aw-fan-sheen {
+  .aw-wc-sheen {
     display: none;
   }
 }
-
-
 
 /* ── Skills ─────────────────────────────────────────────────────────── */
 .aw-skills {

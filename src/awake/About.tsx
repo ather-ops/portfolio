@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Kicker, Reveal, StarMark } from "./ui";
 import { profile } from "../data";
-import { caseStudies } from "./projectData";
 
 /* ── Profile bento ────────────────────────────────────────────────────────
    After the reference: one warm shell holding a four-column grid of white
@@ -51,8 +50,6 @@ function Icon({ kind }: { kind: "code" | "github" | "linkedin" | "x" }) {
     </svg>
   );
 }
-
-const previewCases = caseStudies.slice(0, 3);
 
 export default function About() {
   return (
@@ -111,39 +108,8 @@ export default function About() {
               </div>
             </article>
 
-            {/* selected works — wide preview strip */}
-            <article className="aw-pc aw-pc--works">
-              <span className="aw-pc-chip">Work</span>
-              <div className="aw-pc-strip" aria-hidden="true">
-                {previewCases.map((project) => (
-                  <div key={project.slug} className={`aw-pc-shot aw-pc-shot--${project.tint}`}>
-                    <span className="aw-pc-shot-bar">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="aw-pc-shot-title">
-                      {project.index} · {project.name}
-                    </span>
-                    <span className="aw-pc-shot-metrics">
-                      {project.metrics.slice(0, 2).map((m) => (
-                        <span key={m.label}>
-                          <strong>{m.value}</strong>
-                          <em>{m.label}</em>
-                        </span>
-                      ))}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="aw-pc-bottom">
-                <strong className="aw-pc-mid">Selected works</strong>
-                <p className="aw-pc-sub">{caseStudies.length} case studies, every one documented</p>
-              </div>
-            </article>
-
             {/* what I work with */}
-            <article className="aw-pc">
+            <article className="aw-pc aw-pc--tools">
               <span className="aw-pc-chip">Tools</span>
               <div className="aw-pc-tools">
                 {tools.map((tool) => (
@@ -180,7 +146,7 @@ export default function About() {
             </article>
 
             {/* the story */}
-            <article className="aw-pc">
+            <article className="aw-pc aw-pc--story">
               <span className="aw-pc-chip">About</span>
               <div className="aw-pc-bottom">
                 <strong className="aw-pc-mid">The story so far</strong>
