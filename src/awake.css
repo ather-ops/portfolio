@@ -54,6 +54,13 @@
   --aw-case-glow-b-soft: rgba(255, 240, 219, 0.5);
   --aw-case-glow-c: #f7f8ea;
   --aw-case-glow-c-soft: rgba(247, 248, 234, 0.5);
+  /* the work board: a warm card face on paper, with a black arrow */
+  --aw-wc-face: #f4f3f0;
+  --aw-wc-line: rgba(16, 17, 18, 0.055);
+  --aw-wc-muted: #8d8c87;
+  --aw-wc-chip: #ecebe7;
+  --aw-wc-arrow: #17171a;
+  --aw-wc-arrow-ink: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -101,6 +108,12 @@
   --aw-case-glow-b-soft: rgba(255, 150, 74, 0.1);
   --aw-case-glow-c: rgba(150, 200, 255, 0.16);
   --aw-case-glow-c-soft: rgba(150, 200, 255, 0.06);
+  --aw-wc-face: #1d1e23;
+  --aw-wc-line: rgba(255, 255, 255, 0.075);
+  --aw-wc-muted: #9a9ca2;
+  --aw-wc-chip: #2b2c32;
+  --aw-wc-arrow: #f2f2f4;
+  --aw-wc-arrow-ink: #14151a;
 }
 
 html {
@@ -2160,278 +2173,495 @@ section[id] {
 }
 
 
-/* ── Work: simple white cards ────────────────────────────────────────────
-   The same object as the profile board — a white surface, a small grey chip,
-   the title, the summary, a quiet foot. No colour blocks, no emblems.
+/* ── Work: the reference board ───────────────────────────────────────────
+   Cards lifted straight off the poster: a warm off-white face on slightly
+   warmer paper, a hairline edge, generous radius. Inside — the index, a
+   two-line title, three lines of copy, and a small black arrow at the foot.
+   A soft gradient still life sits on the right and bleeds to the card edge,
+   with a wide paper gradient behind it so the type never has to fight it.
 
-   Motion is quiet: cards rise a little as they come in, lift on hover, and a
-   soft highlight follows the cursor. All of it off under reduced-motion. */
+   The scenes are shapes and blends only: no screenshots, no stock images. */
 
 .aw-work {
   padding-top: clamp(64px, 7vw, 100px);
 }
 
-.aw-work-head .aw-lead {
-  max-width: 560px;
+/* ── Head: title left, note right, exactly the poster's rhythm ───────── */
+
+.aw-work-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 5vw, 80px);
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+
+.aw-work-title {
+  margin: 12px 0 0;
+  text-align: left;
+}
+
+.aw-work-note {
+  flex: none;
+  max-width: 300px;
+  margin: 0 0 6px;
+  color: var(--aw-muted);
+  font-size: 11.5px;
+  line-height: 1.55;
 }
 
 /* ── The card ────────────────────────────────────────────────────────── */
 
 .aw-wc {
-  --wc-ink: var(--aw-ink);
-  --wc-muted: var(--aw-muted);
-  --wc-chip: var(--aw-pc-chip);
-  --wc-surface: var(--aw-pc-card);
-  --mx: 50%;
-  --my: 0%;
   position: relative;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 8px;
+  flex: 1;
   min-width: 0;
-  min-height: clamp(150px, 14vw, 176px);
-  padding: clamp(13px, 1.25vw, 17px);
-  border-radius: clamp(14px, 1.5vw, 20px);
-  background: var(--wc-surface);
-  color: var(--wc-ink);
+  min-height: clamp(196px, 18vw, 236px);
+  overflow: hidden;
+  border-radius: clamp(12px, 1.15vw, 16px);
+  background: var(--aw-wc-face);
+  color: var(--aw-ink);
   text-decoration: none;
-  box-shadow:
-    inset 0 0 0 1px var(--aw-pc-card-line),
-    0 1px 2px rgba(16, 17, 18, 0.03);
+  box-shadow: inset 0 0 0 1px var(--aw-wc-line);
+  isolation: isolate;
   transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aw-wc:hover {
   transform: translateY(-3px);
   box-shadow:
-    inset 0 0 0 1px var(--aw-pc-card-line),
-    0 2px 4px rgba(16, 17, 18, 0.04),
-    0 20px 32px -24px rgba(16, 17, 18, 0.28);
+    inset 0 0 0 1px var(--aw-wc-line),
+    0 22px 34px -26px rgba(16, 17, 18, 0.32);
 }
 
 .aw-wc:focus-visible {
   outline: 2px solid var(--aw-ink);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-/* the soft highlight that follows the pointer */
-.aw-wc-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    200px circle at var(--mx) var(--my),
-    var(--aw-pc-sheen),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.aw-wc:hover .aw-wc-sheen {
-  opacity: 1;
-}
-
-/* the grey chip, as on the profile cards */
-.aw-wc-chip {
+/* the copy column, kept to the left half so the art has room */
+.aw-wc-body {
   position: relative;
-  z-index: 1;
-  align-self: flex-start;
-  padding: 5px 9px;
-  border-radius: 7px;
-  background: var(--wc-chip);
-  color: var(--wc-ink);
-  font-size: 9px;
-  font-weight: 500;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 62%;
+  padding: clamp(15px, 1.35vw, 20px) clamp(14px, 1.3vw, 19px);
+}
+
+.aw-wc-index {
+  color: var(--aw-ink-58);
+  font-size: 8.5px;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
 }
 
 .aw-wc-title {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  font-size: clamp(15px, 1.28vw, 19px);
-  font-weight: 400;
+  margin: 2px 0 0;
+  font-size: clamp(15px, 1.22vw, 18px);
+  font-weight: 500;
   line-height: 1.14;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
 .aw-wc-sum {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  color: var(--wc-muted);
-  font-size: 10.5px;
-  line-height: 1.45;
+  margin: 1px 0 0;
+  color: var(--aw-wc-muted);
+  font-size: 10px;
+  line-height: 1.5;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
-.aw-wc-foot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.aw-wc-meta {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  color: var(--wc-muted);
-  font-size: 8.5px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.aw-wc-of {
-  opacity: 0.6;
-}
-
-.aw-wc-sep {
-  opacity: 0.4;
-}
-
+/* the small black disc at the foot, as on the poster */
 .aw-wc-go {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
+  margin-top: auto;
   border-radius: 999px;
-  background: var(--wc-chip);
-  color: var(--wc-ink);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  background: var(--aw-wc-arrow);
+  color: var(--aw-wc-arrow-ink);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.3s ease;
 }
 
 .aw-wc:hover .aw-wc-go {
-  transform: translate(2px, -2px) scale(1.06);
-  background: var(--aw-pc-chip-strong);
+  transform: translateX(3px);
 }
 
-/* ── Featured cards: taller, with the project's real metrics ─────────── */
+/* ── The art: soft, translucent, bleeding off the right edge ─────────── */
 
-.aw-wc--featured {
-  min-height: clamp(210px, 21vw, 260px);
-  gap: 10px;
+.aw-art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 64%);
+  mask-image: linear-gradient(90deg, transparent 34%, #000 64%);
 }
 
-.aw-wc--featured .aw-wc-title {
-  font-size: clamp(18px, 1.6vw, 23px);
+/* the card's own wash keeps the copy side clean; the scene fades on top of
+   it, so a scene's bright centre is never sliced in half */
+.aw-wc::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--aw-wc-face) 0%, var(--aw-wc-face) 40%, transparent 66%);
 }
 
-.aw-wc--featured .aw-wc-sum {
-  -webkit-line-clamp: 3;
-  font-size: 11px;
+/* 01 · a fan of vivid panes, pink at the foot climbing to electric blue */
+.aw-art--panes i {
+  position: absolute;
+  right: calc(-14% + var(--i) * 6.4%);
+  top: calc(2% + var(--i) * 6.2%);
+  width: 32%;
+  height: 96%;
+  border-radius: 10px;
+  transform: rotate(-21deg);
+  background: linear-gradient(
+    196deg,
+    var(--c1) 0%,
+    var(--c2) 54%,
+    var(--c3) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  opacity: calc(0.5 + var(--i) * 0.075);
 }
 
-.aw-wc-metrics {
+.aw-art--panes i:nth-child(1) { --c1: #ffd0dc; --c2: #ff9fb8; --c3: #ffc9a8; }
+.aw-art--panes i:nth-child(2) { --c1: #ffc2d4; --c2: #ff8fb0; --c3: #ffbfa0; }
+.aw-art--panes i:nth-child(3) { --c1: #b9c9ff; --c2: #8fb4ff; --c3: #ffa9c4; }
+.aw-art--panes i:nth-child(4) { --c1: #5fa9f7; --c2: #2b8ef0; --c3: #a8d4ff; }
+.aw-art--panes i:nth-child(5) { --c1: #2b8ef5; --c2: #0573e5; --c3: #7fc8f5; }
+.aw-art--panes i:nth-child(6) { --c1: #3aa6ee; --c2: #13a5d6; --c3: #b9e6c8; }
+.aw-art--panes i:nth-child(7) { --c1: #9fe0b4; --c2: #c4ec9b; --c3: #e9f8bf; }
+
+/* 02 · a pearl orb on a warm rose-to-peach mesh */
+.aw-art--orb {
+  background:
+    radial-gradient(88% 110% at 92% 6%, rgba(255, 168, 196, 0.72) 0%, rgba(255, 177, 199, 0) 70%),
+    radial-gradient(94% 120% at 68% 100%, rgba(255, 179, 132, 0.66) 0%, rgba(255, 189, 150, 0) 72%),
+    radial-gradient(80% 100% at 54% 40%, rgba(206, 196, 255, 0.5) 0%, rgba(206, 196, 255, 0) 76%);
+}
+
+.aw-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(54%, 186px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-42%, -50%);
+  filter: drop-shadow(0 18px 26px rgba(158, 120, 200, 0.28));
+}
+
+.aw-art-pills {
+  position: absolute;
+  z-index: 3;
+  top: 12%;
+  right: 0%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
-  margin-top: auto;
-  padding-top: 10px;
+  justify-items: end;
 }
 
-.aw-wc-metrics div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 7px;
-  border-radius: 9px;
-  background: var(--wc-chip);
-}
-
-.aw-wc-metrics strong {
-  font-size: 15px;
-  font-weight: 600;
+.aw-art-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 8px 3.5px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  color: rgba(160, 108, 96, 0.9);
+  font-size: 6.5px;
   line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 2px 6px -4px rgba(160, 108, 96, 0.5);
 }
 
-.aw-wc-metrics span {
-  color: var(--wc-muted);
-  font-size: 7.5px;
-  line-height: 1.25;
+.aw-art-pills i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 34% 30%, #ffdde4, #f0806e);
 }
 
-/* ── Grids ───────────────────────────────────────────────────────────── */
+/* 03 · a gradient tote, drawn as SVG so the handle and body read true */
+.aw-art--tote {
+  background:
+    radial-gradient(80% 96% at 96% 10%, rgba(255, 190, 216, 0.5) 0%, rgba(255, 198, 220, 0) 72%),
+    radial-gradient(90% 110% at 96% 96%, rgba(196, 226, 250, 0.5) 0%, rgba(200, 230, 250, 0) 74%);
+}
 
-.aw-work-featured {
+.aw-tote {
+  position: absolute;
+  top: -4%;
+  right: -6%;
+  width: 68%;
+  height: 108%;
+  filter: drop-shadow(0 16px 24px rgba(150, 120, 170, 0.18));
+}
+
+/* 04 · a frosted app window, cornflower blue, floating off the corner */
+.aw-art--window {
+  background:
+    radial-gradient(78% 104% at 96% 0%, rgba(150, 205, 246, 0.8) 0%, rgba(160, 210, 246, 0) 72%),
+    linear-gradient(160deg, rgba(196, 226, 250, 0.34), rgba(214, 236, 252, 0.1));
+}
+
+.aw-art--window::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 40%;
+  width: 68%;
+  height: 106%;
+  border-radius: 13px;
+  transform: rotate(-12deg);
+  background: linear-gradient(
+    156deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(206, 230, 250, 0.62) 52%,
+    rgba(178, 214, 245, 0.44) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 18px 32px -22px rgba(56, 108, 160, 0.45);
+}
+
+.aw-art-winbar {
+  position: absolute;
+  z-index: 1;
+  top: 22%;
+  left: 52%;
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  transform: rotate(-12deg);
+}
+
+.aw-art-winbar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 0 0 1px rgba(126, 168, 208, 0.16);
+}
+
+.aw-art-winbar s {
+  width: 36px;
+  height: 5px;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.aw-art-winmark {
+  position: absolute;
+  z-index: 1;
+  top: 38%;
+  left: 58%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.9);
+  color: rgba(86, 128, 178, 0.92);
+  box-shadow: 0 6px 14px -8px rgba(56, 108, 160, 0.55);
+}
+
+.aw-art-winrow {
+  position: absolute;
+  z-index: 1;
+  left: 58%;
+  height: 7px;
+  border-radius: 999px;
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.aw-art-winrow--1 { top: 58%; width: 44%; }
+.aw-art-winrow--2 { top: 68%; width: 34%; }
+.aw-art-winrow--3 { top: 78%; width: 48%; }
+
+/* 05 · three airy slabs, lilac to rose to butter, sliding through */
+.aw-art--slabs i {
+  position: absolute;
+  right: -18%;
+  width: 66%;
+  height: 42%;
+  border-radius: 16px;
+  transform: rotate(-16deg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 12px 24px -18px rgba(70, 80, 130, 0.45);
+}
+
+.aw-art--slabs i:nth-child(1) {
+  top: 0%;
+  background: linear-gradient(102deg, rgba(150, 200, 246, 0.92) 0%, rgba(250, 220, 178, 0.72) 100%);
+}
+
+.aw-art--slabs i:nth-child(2) {
+  top: 30%;
+  right: -6%;
+  background: linear-gradient(102deg, rgba(255, 150, 182, 0.94) 0%, rgba(255, 202, 168, 0.76) 54%, rgba(198, 190, 255, 0.7) 100%);
+}
+
+.aw-art--slabs i:nth-child(3) {
+  top: 60%;
+  right: -22%;
+  background: linear-gradient(102deg, rgba(130, 186, 246, 0.94) 0%, rgba(176, 230, 250, 0.76) 62%, rgba(236, 244, 168, 0.66) 100%);
+}
+
+/* 06 · a lime-to-mint hill with a floating sphere over it */
+.aw-art--hill {
+  background:
+    radial-gradient(80% 100% at 92% 6%, rgba(226, 244, 190, 0.7) 0%, rgba(228, 246, 196, 0) 74%),
+    linear-gradient(180deg, rgba(240, 250, 226, 0.34), rgba(214, 240, 198, 0.14));
+}
+
+.aw-art--hill i {
+  position: absolute;
+  right: -34%;
+  bottom: -46%;
+  width: 132%;
+  height: 92%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(
+    166deg,
+    rgba(226, 240, 148, 0.85) 0%,
+    rgba(170, 224, 140, 0.6) 48%,
+    rgba(140, 206, 132, 0.42) 76%,
+    rgba(206, 238, 178, 0.3) 100%
+  );
+}
+
+.aw-art--hill b {
+  position: absolute;
+  top: 26%;
+  left: 52%;
+  width: min(36%, 124px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.6) 15%, transparent 44%),
+    radial-gradient(circle at 66% 74%, #dbee9a 0%, #b2dd8c 48%, #eef8d8 100%);
+  box-shadow:
+    inset -6px -8px 14px rgba(104, 158, 84, 0.24),
+    inset 4px 6px 12px rgba(255, 255, 255, 0.85),
+    0 16px 28px -18px rgba(104, 158, 84, 0.55);
+}
+
+/* dark keeps the scenes translucent rather than milky: lower the white
+   in every gradient so the card face still reads through */
+:root[data-theme="dark"] .aw-art--panes i {
+  opacity: calc(0.2 + var(--i) * 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme="dark"] .aw-art--panes i:nth-child(1) { --c1: rgba(190, 120, 140, 0.8); --c2: rgba(190, 140, 110, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(2) { --c1: rgba(180, 100, 120, 0.8); --c2: rgba(160, 110, 140, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(3) { --c1: rgba(110, 130, 200, 0.8); --c2: rgba(160, 110, 140, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(4) { --c1: rgba(60, 120, 190, 0.85); --c2: rgba(80, 140, 190, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(5) { --c1: rgba(40, 120, 180, 0.85); --c2: rgba(70, 150, 170, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(6) { --c1: rgba(50, 130, 150, 0.85); --c2: rgba(80, 160, 120, 0.5); }
+:root[data-theme="dark"] .aw-art--panes i:nth-child(7) { --c1: rgba(90, 160, 110, 0.85); --c2: rgba(130, 180, 110, 0.5); }
+
+:root[data-theme="dark"] .aw-art--slabs i {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+:root[data-theme="dark"] .aw-art--slabs i:nth-child(1) { background: linear-gradient(105deg, rgba(56, 100, 150, 0.6), rgba(150, 110, 80, 0.24)); }
+:root[data-theme="dark"] .aw-art--slabs i:nth-child(2) { background: linear-gradient(105deg, rgba(160, 90, 110, 0.6), rgba(150, 120, 80, 0.24) 62%, rgba(110, 100, 160, 0.24)); }
+:root[data-theme="dark"] .aw-art--slabs i:nth-child(3) { background: linear-gradient(105deg, rgba(70, 100, 170, 0.6), rgba(60, 120, 150, 0.24) 70%, rgba(120, 150, 100, 0.2)); }
+
+:root[data-theme="dark"] .aw-art--window {
+  background: radial-gradient(76% 96% at 92% 6%, rgba(52, 96, 140, 0.45) 0%, rgba(52, 96, 140, 0) 74%);
+}
+
+:root[data-theme="dark"] .aw-art--window::before {
+  background: linear-gradient(158deg, rgba(72, 100, 138, 0.55) 0%, rgba(60, 86, 120, 0.32) 56%, rgba(54, 78, 108, 0.22) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 16px 30px -22px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="dark"] .aw-art-winmark {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(190, 215, 240, 0.9);
+}
+
+:root[data-theme="dark"] .aw-art-winrow {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] .aw-art-winbar s,
+:root[data-theme="dark"] .aw-art-winbar i {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+:root[data-theme="dark"] .aw-art--orb b,
+:root[data-theme="dark"] .aw-art--hill b {
+  opacity: 0.82;
+}
+
+:root[data-theme="dark"] .aw-art-pills span {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 224, 220, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme="dark"] .aw-art--hill i {
+  background: linear-gradient(168deg, rgba(74, 120, 70, 0.65) 0%, rgba(44, 84, 44, 0.45) 56%, rgba(66, 104, 60, 0.28) 100%);
+}
+
+/* ── The board ───────────────────────────────────────────────────────── */
+
+.aw-work-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 0.9vw, 12px);
-  margin-top: clamp(24px, 2.6vw, 36px);
+  gap: clamp(10px, 1.1vw, 15px);
 }
 
-.aw-work-featured > *,
 .aw-work-grid > * {
   display: flex;
   min-width: 0;
 }
 
-.aw-work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 0.9vw, 12px);
+/* ── Case-study header: the same card, facts instead of art ──────────── */
+
+.aw-wc--facts {
+  background: var(--aw-wc-face);
 }
 
-/* ── Sub-head ────────────────────────────────────────────────────────── */
-
-.aw-work-sub-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin: clamp(46px, 5vw, 66px) 0 clamp(16px, 1.8vw, 22px);
-  padding-top: 26px;
-  border-top: 1px solid var(--aw-line);
+.aw-wc--facts .aw-wc-body {
+  width: 100%;
 }
 
-.aw-work-sub-title {
-  margin: 11px 0 0;
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-}
-
-.aw-work-sub-count {
-  margin: 0 0 4px;
-  color: var(--aw-faint);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* ── Case-study header card ──────────────────────────────────────────── */
-
-.aw-wc--header {
-  min-height: 0;
-  cursor: default;
-}
-
-.aw-wc--header:hover {
-  transform: none;
-}
-
-.aw-wc--header .aw-wc-title {
+.aw-wc--facts .aw-wc-title {
   font-size: 15px;
   font-weight: 500;
 }
@@ -2439,7 +2669,7 @@ section[id] {
 .aw-wc-facts {
   display: grid;
   gap: 7px;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
 .aw-wc-facts div {
@@ -2448,7 +2678,7 @@ section[id] {
 }
 
 .aw-wc-facts dt {
-  color: var(--aw-faint);
+  color: var(--aw-wc-muted);
   font-size: 7.5px;
   font-weight: 600;
   letter-spacing: 0.11em;
@@ -2466,9 +2696,11 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  margin-top: auto;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--wc-chip);
+  background: var(--aw-wc-chip);
+  color: var(--aw-ink);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2478,55 +2710,49 @@ section[id] {
 /* ── Responsive ──────────────────────────────────────────────────────── */
 
 @media (max-width: 980px) {
-  .aw-work-featured {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .aw-work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* two-up cards are narrower, so the copy needs a fourth line */
+  .aw-wc {
+    min-height: 212px;
+  }
+
+  .aw-wc-sum {
+    -webkit-line-clamp: 4;
+  }
+
+  .aw-work-head {
+    display: block;
+  }
+
+  .aw-work-note {
+    max-width: 440px;
+    margin-top: 14px;
+  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 620px) {
   .aw-work-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .aw-wc,
-  .aw-wc--featured {
-    min-height: 0;
+  .aw-wc {
+    min-height: 188px;
   }
 
-  .aw-wc-sub-count {
-    white-space: normal;
-  }
-
-  .aw-work-sub-head {
-    display: block;
-  }
-
-  .aw-work-sub-count {
-    margin-top: 10px;
-    text-align: left;
-    white-space: normal;
+  .aw-wc-body {
+    width: 64%;
   }
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .aw-wc {
-    transform: none !important;
-    transition: box-shadow 0.2s ease;
-  }
-
+  .aw-wc,
   .aw-wc-go {
     transform: none !important;
-    transition: none;
-  }
-
-  .aw-wc-sheen {
-    display: none;
   }
 }
 

@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Disputes with a",
     accent: "paper trail.",
     summary:
-      "A merchant dispute agent that reads PayPal Sandbox cases, retrieves policy and returns one of five reviewable recommendations.",
+      "A dispute agent that reads PayPal Sandbox cases, retrieves policy and returns one of five outcomes.",
     intro:
       "Merchant disputes are a policy problem and an API problem at the same time. This agent connects to the PayPal Sandbox, retrieves the relevant policy, and ends every run with a structured recommendation a person can defend.",
     role: "Solo build · agent design, retrieval, API integration, tests",
@@ -91,7 +91,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Three tools.",
     accent: "One answer.",
     summary:
-      "A smolagents CodeAgent that routes between product search, support policy and a live order lookup — then chains the tools into one answer.",
+      "A smolagents CodeAgent routing across search, support policy and live orders — then chaining them.",
     intro:
       "Most support questions need more than one source. This agent decides whether a question belongs to product retrieval, support retrieval or a live order lookup, and can chain all three before it answers.",
     role: "Solo build · agent routing, two RAG pipelines, UI",
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Meaning, not",
     accent: "keywords.",
     summary:
-      "Semantic search over 8,807 Netflix titles with 384-dim embeddings, FAISS top-5 retrieval and answers held to the retrieved context.",
+      "Semantic search over 8,807 titles: 384-dim embeddings and FAISS top-5, grounded in context.",
     intro:
       "“A sad movie with a hopeful ending” is a terrible keyword query and a good embedding query. Xpect turns plain-English intent into a short, grounded list of films — and shows its work.",
     role: "Solo build · retrieval, prompt, evaluation by inspection, UI",
@@ -197,7 +197,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Many APIs.",
     accent: "One response.",
     summary:
-      "An async API intelligence engine: concurrent requests, per-call timeouts and retries, normalized results and one FastAPI contract.",
+      "An async API engine: concurrent calls, timeouts, retries — normalised into one FastAPI contract.",
     intro:
       "PulseMesh is the unglamorous layer that makes multi-source products usable: fan out to many APIs at once, keep each failure contained, and return a single typed response.",
     role: "Solo build · FastAPI service, async engine, dashboard",
@@ -251,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A hospital database",
     accent: "that answers questions.",
     summary:
-      "A five-table relational hospital model turned into an analytical reporting app: revenue, no-shows, cancellations and treatment mix.",
+      "A five-table hospital model turned into a reporting app: revenue, no-shows and treatment mix.",
     intro:
       "A schema is only useful when it can answer the questions an operator actually asks. This project models patients, doctors, appointments, treatments and billing, then turns that model into a live reporting layer.",
     role: "Solo build · schema design, analytical SQL, reporting UI",
@@ -304,7 +304,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Every gradient,",
     accent: "written by hand.",
     summary:
-      "A math-first ML track built from scratch in NumPy and Python — no scikit-learn until the algorithm is understood — with two live demos.",
+      "A math-first ML track built in NumPy — no scikit-learn until each algorithm is understood.",
     intro:
       "This is the layer beneath the library call: custom train-test splits, hand-written scaling, gradient descent, loss functions and evaluation. The goal is not to avoid scikit-learn; it is to know what it is doing.",
     role: "Solo build · algorithms, training loops, demos, notes",
@@ -358,7 +358,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A price, predicted",
     accent: "from first principles.",
     summary:
-      "Multiple linear regression in NumPy, trained with gradient descent on 545 housing records and shipped as an interactive predictor.",
+      "Linear regression in NumPy, trained by gradient descent on 545 records, shipped as a live predictor.",
     intro:
       "A small, complete regression project: five numerical features, a custom train-test split, feature and target scaling, a hand-written gradient-descent loop and a live input form.",
     role: "Solo build · model, training, UI",
@@ -410,7 +410,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Spam or not,",
     accent: "from scratch.",
     summary:
-      "Logistic regression written by hand — sigmoid, binary cross-entropy and gradient descent — with a live message classifier.",
+      "Logistic regression by hand — sigmoid, cross-entropy, gradients — behind a live classifier.",
     intro:
       "The binary classification companion to the housing model: text goes in, a probability comes out, and every step between them is implemented rather than imported.",
     role: "Solo build · model, training, UI",
@@ -462,7 +462,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Churn risk,",
     accent: "before it happens.",
     summary:
-      "A production-shaped logistic-regression pipeline that scores telecom customers in batches and saves the model, scaler and column contract.",
+      "A churn pipeline that scores telecom customers in batches and saves model, scaler and contract.",
     intro:
       "A churn model is only useful if it can score the next batch of customers without crashing on an unseen category. This project focuses on the unglamorous parts: encoding, column alignment and saved artifacts.",
     role: "Solo build · pipeline, batch inference, evaluation",
@@ -512,7 +512,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Rain tomorrow,",
     accent: "with probabilities.",
     summary:
-      "A logistic-regression weather classifier over five measurements, with a saved pipeline, a probability gauge and a balanced 550-row dataset.",
+      "A weather classifier over five measurements, with a probability gauge and a 550-row dataset.",
     intro:
       "A compact end-to-end classifier: five weather inputs, a balanced dataset, a saved scalar/model pipeline and a UI that reports probability instead of pretending to be certain.",
     role: "Solo build · data prep, model, Streamlit UI",
@@ -561,7 +561,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Ten thousand receipts,",
     accent: "one story.",
     summary:
-      "Cleaning and profiling a deliberately messy 10,000-transaction cafe dataset, then turning the findings into a clear revenue narrative.",
+      "Cleaning a deliberately messy 10,000-transaction cafe dataset into a clear revenue narrative.",
     intro:
       "A data-cleaning case study rather than a model: missing values, error placeholders, type fixes, engineered categories and an EDA read-out that changes what the cafe should promote.",
     role: "Solo analysis · cleaning, feature engineering, EDA",
@@ -610,7 +610,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Trees and forests,",
     accent: "both ways.",
     summary:
-      "Decision trees, random forests and gradient boosting implemented from scratch and with scikit-learn, benchmarked on a drug-classification task.",
+      "Trees, forests and gradient boosting, from scratch and with scikit-learn, on one benchmark.",
     intro:
       "A complete, intentionally finite study of tree models: the impurity maths and recursive splitting from scratch, the same workflow in scikit-learn, and a gradient-boosting comparison.",
     role: "Solo build · algorithms, notebooks, evaluation",
@@ -660,7 +660,7 @@ export const caseStudies: CaseStudy[] = [
     title: "An agent that",
     accent: "picks its tools.",
     summary:
-      "A smolagents assistant that plans, selects a tool and executes — with date/time, system info and live weather working today.",
+      "A smolagents assistant that plans, picks a tool and runs it — date, system info and weather today.",
     intro:
       "Atlas is the research edge of the agent work: a general assistant that decides which tool to use instead of following a fixed workflow. The public deployment is paused while the memory layer is rebuilt.",
     role: "Solo build · agent, tools, deployment",
@@ -709,7 +709,7 @@ export const caseStudies: CaseStudy[] = [
     title: "An automation studio",
     accent: "for real work.",
     summary:
-      "The company: AI agents, assistants, RAG and data intelligence for businesses — with two products in development.",
+      "AI agents, assistants, RAG and data intelligence for businesses, with two products in build.",
     intro:
       "Atherva is the commercial layer around the same engineering. The studio builds bounded AI systems for businesses and documents the scope, the data path and the human review before anything ships.",
     role: "Founder · scoping, engineering, delivery",
@@ -762,7 +762,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A portfolio that",
     accent: "explains itself.",
     summary:
-      "A React 19 + Vite portfolio with fifteen case studies, hash-routed project pages and a local assistant that answers from a structured knowledge base.",
+      "A React 19 + Vite portfolio: fifteen case studies, routed write-ups and a local assistant.",
     intro:
       "The site is a product, not a PDF: a design system, a routing layer, project write-ups, a local assistant and a build that ships as one inspectable file.",
     role: "Solo build · design, frontend, content, deployment",

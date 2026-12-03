@@ -1,57 +1,44 @@
 import { Kicker, Reveal } from "./ui";
-import { caseStudies, featuredCases, otherCases } from "./projectData";
+import { caseStudies } from "./projectData";
 import { WorkCard } from "./bento";
 
 const TOTAL = String(caseStudies.length).padStart(2, "0");
 
-/* Three flagship cards, then every remaining case study as a white card in
-   a steady grid. Each opens its own write-up. */
+/* The reference's six-up board, extended: every case study is a card in one
+   steady three-column grid. Number, title, three lines, a black arrow — and a
+   gradient still life bleeding off the right edge. */
 export default function Work() {
   return (
     <section id="work" className="aw-section aw-work">
       <div className="aw-container">
         <Reveal>
-          <div className="aw-section-head aw-work-head">
-            <Kicker>Selected work</Kicker>
-            <h2 className="aw-h2">
-              Big systems.
-              <br />
-              <em className="aw-italic">No handwaving.</em>
-            </h2>
-            <p className="aw-lead">
-              Fifteen case studies. Every card opens a write-up: the problem, the build, what
-              shipped and what comes next.
+          <div className="aw-work-head">
+            <div>
+              <Kicker>Selected work · {caseStudies.length} case studies</Kicker>
+              <h2 className="aw-h2 aw-work-title">
+                Big systems.
+                <br />
+                <em className="aw-italic">No handwaving.</em>
+              </h2>
+            </div>
+            <p className="aw-work-note">
+              Fifteen builds, each with its own write-up: the problem, the build, what shipped and
+              what comes next.
             </p>
           </div>
         </Reveal>
 
-        <div className="aw-work-featured">
-          {featuredCases.map((project, i) => (
-            <Reveal key={project.slug} delay={i * 0.06}>
-              <WorkCard project={project} total={TOTAL} index={i} featured />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal>
-          <div id="all-cases" className="aw-work-sub-head">
-            <div>
-              <Kicker>All case studies</Kicker>
-              <h3 className="aw-work-sub-title">
-                {caseStudies.length} in total, <em className="aw-italic">all documented.</em>
-              </h3>
-            </div>
-            <p className="aw-work-sub-count">{caseStudies.length} projects · every one documented</p>
-          </div>
-        </Reveal>
-
         <div className="aw-work-grid">
-          {otherCases.map((project, i) => (
-            <Reveal key={project.slug} delay={Math.min(i * 0.03, 0.18)}>
-              <WorkCard project={project} total={TOTAL} index={i + 3} />
+          {caseStudies.map((project, i) => (
+            <Reveal key={project.slug} delay={Math.min(i * 0.03, 0.2)}>
+              <WorkCard project={project} total={TOTAL} index={i} />
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.1}>
+          <p className="aw-stack-line">Python · FAISS · FastAPI · Groq · Streamlit · Vercel</p>
+        </Reveal>
       </div>
     </section>
   );
