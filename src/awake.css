@@ -57,7 +57,7 @@
   /* the work board: a warm card face on paper, with a black arrow */
   --aw-wc-face: #f4f3f0;
   --aw-wc-line: rgba(16, 17, 18, 0.055);
-  --aw-wc-muted: #9a9994;
+  --aw-wc-muted: #8d8c87;
   --aw-wc-chip: #ecebe7;
   --aw-wc-arrow: #17171a;
   --aw-wc-arrow-ink: #ffffff;
@@ -110,7 +110,7 @@
   --aw-case-glow-c-soft: rgba(150, 200, 255, 0.06);
   --aw-wc-face: #1d1e23;
   --aw-wc-line: rgba(255, 255, 255, 0.075);
-  --aw-wc-muted: #8e9096;
+  --aw-wc-muted: #9a9ca2;
   --aw-wc-chip: #2b2c32;
   --aw-wc-arrow: #f2f2f4;
   --aw-wc-arrow-ink: #14151a;
@@ -2257,7 +2257,7 @@ section[id] {
 }
 
 .aw-wc-index {
-  color: var(--aw-wc-muted);
+  color: var(--aw-ink-58);
   font-size: 8.5px;
   font-weight: 600;
   line-height: 1;
@@ -2312,67 +2312,72 @@ section[id] {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 52%, rgba(0, 0, 0, 0.5) 68%, #000 84%);
-  mask-image: linear-gradient(90deg, transparent 52%, rgba(0, 0, 0, 0.5) 68%, #000 84%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 64%);
+  mask-image: linear-gradient(90deg, transparent 34%, #000 64%);
 }
 
-/* 01 · a fan of glass panes rising out of the corner */
+/* the card's own wash keeps the copy side clean; the scene fades on top of
+   it, so a scene's bright centre is never sliced in half */
+.aw-wc::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--aw-wc-face) 0%, var(--aw-wc-face) 40%, transparent 66%);
+}
+
+/* 01 · a fan of vivid panes, pink at the foot climbing to electric blue */
 .aw-art--panes i {
   position: absolute;
-  right: calc(-12% + var(--i) * 6.2%);
-  top: calc(4% + var(--i) * 6.4%);
-  width: 30%;
-  height: 92%;
-  border-radius: 9px;
-  transform: rotate(-19deg);
+  right: calc(-14% + var(--i) * 6.4%);
+  top: calc(2% + var(--i) * 6.2%);
+  width: 32%;
+  height: 96%;
+  border-radius: 10px;
+  transform: rotate(-21deg);
   background: linear-gradient(
-    200deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    var(--c1) 26%,
-    var(--c2) 74%,
-    rgba(255, 255, 255, 0.5) 100%
+    196deg,
+    var(--c1) 0%,
+    var(--c2) 54%,
+    var(--c3) 100%
   );
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-  opacity: calc(0.3 + var(--i) * 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  opacity: calc(0.5 + var(--i) * 0.075);
 }
 
-.aw-art--panes i:nth-child(1) { --c1: rgba(255, 196, 208, 0.9); --c2: rgba(255, 214, 196, 0.7); }
-.aw-art--panes i:nth-child(2) { --c1: rgba(255, 176, 190, 0.9); --c2: rgba(255, 200, 210, 0.7); }
-.aw-art--panes i:nth-child(3) { --c1: rgba(198, 214, 255, 0.9); --c2: rgba(255, 214, 222, 0.6); }
-.aw-art--panes i:nth-child(4) { --c1: rgba(140, 190, 250, 0.92); --c2: rgba(196, 232, 250, 0.7); }
-.aw-art--panes i:nth-child(5) { --c1: rgba(96, 186, 245, 0.92); --c2: rgba(160, 220, 246, 0.7); }
-.aw-art--panes i:nth-child(6) { --c1: rgba(120, 200, 242, 0.9); --c2: rgba(198, 240, 208, 0.72); }
-.aw-art--panes i:nth-child(7) { --c1: rgba(186, 236, 196, 0.92); --c2: rgba(226, 246, 210, 0.7); }
+.aw-art--panes i:nth-child(1) { --c1: #ffd0dc; --c2: #ff9fb8; --c3: #ffc9a8; }
+.aw-art--panes i:nth-child(2) { --c1: #ffc2d4; --c2: #ff8fb0; --c3: #ffbfa0; }
+.aw-art--panes i:nth-child(3) { --c1: #b9c9ff; --c2: #8fb4ff; --c3: #ffa9c4; }
+.aw-art--panes i:nth-child(4) { --c1: #5fa9f7; --c2: #2b8ef0; --c3: #a8d4ff; }
+.aw-art--panes i:nth-child(5) { --c1: #2b8ef5; --c2: #0573e5; --c3: #7fc8f5; }
+.aw-art--panes i:nth-child(6) { --c1: #3aa6ee; --c2: #13a5d6; --c3: #b9e6c8; }
+.aw-art--panes i:nth-child(7) { --c1: #9fe0b4; --c2: #c4ec9b; --c3: #e9f8bf; }
 
-/* 02 · a pearl orb, floating over a soft peach mesh */
+/* 02 · a pearl orb on a warm rose-to-peach mesh */
 .aw-art--orb {
   background:
-    radial-gradient(72% 90% at 96% 4%, rgba(255, 190, 210, 0.5) 0%, rgba(255, 200, 216, 0) 72%),
-    radial-gradient(84% 100% at 62% 96%, rgba(255, 214, 176, 0.42) 0%, rgba(255, 220, 190, 0) 74%);
+    radial-gradient(88% 110% at 92% 6%, rgba(255, 168, 196, 0.72) 0%, rgba(255, 177, 199, 0) 70%),
+    radial-gradient(94% 120% at 68% 100%, rgba(255, 179, 132, 0.66) 0%, rgba(255, 189, 150, 0) 72%),
+    radial-gradient(80% 100% at 54% 40%, rgba(206, 196, 255, 0.5) 0%, rgba(206, 196, 255, 0) 76%);
 }
 
-.aw-art--orb b {
+.aw-orb {
   position: absolute;
   top: 50%;
-  left: 68%;
-  width: min(30%, 108px);
+  left: 50%;
+  width: min(54%, 186px);
+  height: auto;
   aspect-ratio: 1;
-  border-radius: 999px;
-  transform: translate(-50%, -50%);
-  background:
-    radial-gradient(circle at 33% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.6) 15%, transparent 44%),
-    radial-gradient(circle at 66% 74%, #ffb9d0 0%, #cfb4ff 46%, #a8c6ff 78%, #eaf1ff 100%);
-  box-shadow:
-    inset -5px -7px 12px rgba(140, 108, 190, 0.18),
-    inset 3px 5px 10px rgba(255, 255, 255, 0.8),
-    0 14px 26px -16px rgba(150, 115, 195, 0.45);
-  opacity: 0.92;
+  transform: translate(-42%, -50%);
+  filter: drop-shadow(0 18px 26px rgba(158, 120, 200, 0.28));
 }
 
 .aw-art-pills {
   position: absolute;
-  top: 24%;
-  right: 3%;
+  z-index: 3;
+  top: 12%;
+  right: 0%;
   display: grid;
   gap: 5px;
   justify-items: end;
@@ -2382,173 +2387,193 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 7px 3px 4px;
+  padding: 3.5px 8px 3.5px 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.46);
-  color: rgba(150, 104, 96, 0.8);
+  background: rgba(255, 255, 255, 0.62);
+  color: rgba(160, 108, 96, 0.9);
   font-size: 6.5px;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 2px 6px -4px rgba(160, 108, 96, 0.5);
 }
 
 .aw-art-pills i {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: radial-gradient(circle at 34% 30%, #ffe6ec, #f39a86);
+  background: radial-gradient(circle at 34% 30%, #ffdde4, #f0806e);
 }
 
-/* 03 · rounded slabs sliding through the corner */
-.aw-art--slabs i {
+/* 03 · a gradient tote, drawn as SVG so the handle and body read true */
+.aw-art--tote {
+  background:
+    radial-gradient(80% 96% at 96% 10%, rgba(255, 190, 216, 0.5) 0%, rgba(255, 198, 220, 0) 72%),
+    radial-gradient(90% 110% at 96% 96%, rgba(196, 226, 250, 0.5) 0%, rgba(200, 230, 250, 0) 74%);
+}
+
+.aw-tote {
   position: absolute;
-  right: -16%;
-  width: 62%;
-  height: 40%;
-  border-radius: 14px;
-  transform: rotate(-15deg);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
-    0 10px 22px -18px rgba(60, 70, 110, 0.5);
-}
-
-.aw-art--slabs i:nth-child(1) {
-  top: 4%;
-  background: linear-gradient(105deg, rgba(206, 232, 255, 0.86) 0%, rgba(255, 236, 210, 0.5) 100%);
-}
-
-.aw-art--slabs i:nth-child(2) {
-  top: 33%;
+  top: -4%;
   right: -6%;
-  background: linear-gradient(105deg, rgba(255, 202, 218, 0.86) 0%, rgba(255, 228, 196, 0.52) 62%, rgba(226, 212, 255, 0.5) 100%);
+  width: 68%;
+  height: 108%;
+  filter: drop-shadow(0 16px 24px rgba(150, 120, 170, 0.18));
 }
 
-.aw-art--slabs i:nth-child(3) {
-  top: 62%;
-  right: -20%;
-  background: linear-gradient(105deg, rgba(206, 222, 255, 0.86) 0%, rgba(206, 240, 255, 0.5) 70%, rgba(240, 250, 220, 0.46) 100%);
-}
-
-/* 04 · a frosted app window, tilted off the corner */
+/* 04 · a frosted app window, cornflower blue, floating off the corner */
 .aw-art--window {
   background:
-    radial-gradient(76% 96% at 92% 6%, rgba(196, 230, 255, 0.5) 0%, rgba(196, 230, 255, 0) 74%);
+    radial-gradient(78% 104% at 96% 0%, rgba(150, 205, 246, 0.8) 0%, rgba(160, 210, 246, 0) 72%),
+    linear-gradient(160deg, rgba(196, 226, 250, 0.34), rgba(214, 236, 252, 0.1));
 }
 
 .aw-art--window::before {
   content: "";
   position: absolute;
-  top: 16%;
-  left: 46%;
-  width: 60%;
-  height: 96%;
-  border-radius: 12px;
-  transform: rotate(-13deg);
+  top: 12%;
+  left: 40%;
+  width: 68%;
+  height: 106%;
+  border-radius: 13px;
+  transform: rotate(-12deg);
   background: linear-gradient(
-    158deg,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(226, 240, 255, 0.42) 56%,
-    rgba(200, 226, 252, 0.26) 100%
+    156deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(206, 230, 250, 0.62) 52%,
+    rgba(178, 214, 245, 0.44) 100%
   );
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 16px 30px -22px rgba(40, 90, 140, 0.42);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 18px 32px -22px rgba(56, 108, 160, 0.45);
 }
 
 .aw-art-winbar {
   position: absolute;
   z-index: 1;
-  top: 26%;
-  left: 58%;
+  top: 22%;
+  left: 52%;
   display: flex;
   align-items: center;
-  gap: 3px;
-  transform: rotate(-13deg);
+  gap: 3.5px;
+  transform: rotate(-12deg);
 }
 
 .aw-art-winbar i {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0 0 1px rgba(130, 170, 210, 0.14);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 0 0 1px rgba(126, 168, 208, 0.16);
 }
 
 .aw-art-winbar s {
-  width: 30px;
-  height: 4px;
+  width: 36px;
+  height: 5px;
   margin-left: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
 }
 
 .aw-art-winmark {
   position: absolute;
   z-index: 1;
-  top: 44%;
-  left: 66%;
+  top: 38%;
+  left: 58%;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  transform: rotate(-13deg);
-  background: rgba(255, 255, 255, 0.82);
-  color: rgba(96, 132, 176, 0.85);
-  box-shadow: 0 5px 12px -8px rgba(40, 90, 140, 0.55);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.9);
+  color: rgba(86, 128, 178, 0.92);
+  box-shadow: 0 6px 14px -8px rgba(56, 108, 160, 0.55);
 }
 
 .aw-art-winrow {
   position: absolute;
   z-index: 1;
-  left: 66%;
-  width: 40%;
-  height: 6px;
+  left: 58%;
+  height: 7px;
   border-radius: 999px;
-  transform: rotate(-13deg);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  transform: rotate(-12deg);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 
-.aw-art-winrow--1 { top: 64%; }
-.aw-art-winrow--2 { top: 73%; width: 34%; }
-.aw-art-winrow--3 { top: 82%; width: 44%; }
+.aw-art-winrow--1 { top: 58%; width: 44%; }
+.aw-art-winrow--2 { top: 68%; width: 34%; }
+.aw-art-winrow--3 { top: 78%; width: 48%; }
 
-/* 05 · a soft hill under a floating sphere */
+/* 05 · three airy slabs, lilac to rose to butter, sliding through */
+.aw-art--slabs i {
+  position: absolute;
+  right: -18%;
+  width: 66%;
+  height: 42%;
+  border-radius: 16px;
+  transform: rotate(-16deg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 12px 24px -18px rgba(70, 80, 130, 0.45);
+}
+
+.aw-art--slabs i:nth-child(1) {
+  top: 0%;
+  background: linear-gradient(102deg, rgba(150, 200, 246, 0.92) 0%, rgba(250, 220, 178, 0.72) 100%);
+}
+
+.aw-art--slabs i:nth-child(2) {
+  top: 30%;
+  right: -6%;
+  background: linear-gradient(102deg, rgba(255, 150, 182, 0.94) 0%, rgba(255, 202, 168, 0.76) 54%, rgba(198, 190, 255, 0.7) 100%);
+}
+
+.aw-art--slabs i:nth-child(3) {
+  top: 60%;
+  right: -22%;
+  background: linear-gradient(102deg, rgba(130, 186, 246, 0.94) 0%, rgba(176, 230, 250, 0.76) 62%, rgba(236, 244, 168, 0.66) 100%);
+}
+
+/* 06 · a lime-to-mint hill with a floating sphere over it */
 .aw-art--hill {
   background:
-    radial-gradient(74% 88% at 88% 10%, rgba(210, 240, 200, 0.62) 0%, rgba(214, 242, 204, 0) 72%);
+    radial-gradient(80% 100% at 92% 6%, rgba(226, 244, 190, 0.7) 0%, rgba(228, 246, 196, 0) 74%),
+    linear-gradient(180deg, rgba(240, 250, 226, 0.34), rgba(214, 240, 198, 0.14));
 }
 
 .aw-art--hill i {
   position: absolute;
-  right: -30%;
-  bottom: -40%;
-  width: 120%;
-  height: 88%;
+  right: -34%;
+  bottom: -46%;
+  width: 132%;
+  height: 92%;
   border-radius: 50% 50% 0 0;
   background: linear-gradient(
-    168deg,
-    rgba(190, 232, 170, 0.7) 0%,
-    rgba(130, 200, 122, 0.46) 56%,
-    rgba(200, 238, 180, 0.3) 100%
+    166deg,
+    rgba(226, 240, 148, 0.85) 0%,
+    rgba(170, 224, 140, 0.6) 48%,
+    rgba(140, 206, 132, 0.42) 76%,
+    rgba(206, 238, 178, 0.3) 100%
   );
 }
 
 .aw-art--hill b {
   position: absolute;
-  top: 30%;
-  left: 62%;
-  width: min(28%, 96px);
+  top: 26%;
+  left: 52%;
+  width: min(36%, 124px);
   aspect-ratio: 1;
   border-radius: 999px;
   background:
-    radial-gradient(circle at 33% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.62) 16%, transparent 44%),
-    radial-gradient(circle at 64% 72%, #d6ec9a 0%, #a9dc90 46%, #e8f6d8 100%);
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.6) 15%, transparent 44%),
+    radial-gradient(circle at 66% 74%, #dbee9a 0%, #b2dd8c 48%, #eef8d8 100%);
   box-shadow:
-    inset -5px -7px 12px rgba(104, 152, 88, 0.22),
-    inset 3px 5px 10px rgba(255, 255, 255, 0.78),
-    0 14px 26px -16px rgba(104, 152, 88, 0.5);
+    inset -6px -8px 14px rgba(104, 158, 84, 0.24),
+    inset 4px 6px 12px rgba(255, 255, 255, 0.85),
+    0 16px 28px -18px rgba(104, 158, 84, 0.55);
 }
 
 /* dark keeps the scenes translucent rather than milky: lower the white
