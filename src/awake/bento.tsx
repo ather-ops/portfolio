@@ -1,80 +1,110 @@
-import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { StarMark } from "./ui";
 import type { CaseStudy, CaseTint } from "./projectData";
 
-/* ── Work: tickets pinned to a grid ───────────────────────────────────────
-   Straight off the reference poster: graph paper, and each case study is a
-   perforated ticket with a pin through it. The perforation is a mask — two
-   repeating punched edges plus a half-circle notch centred on each side —
-   and the pin is drawn transparently over the card's top edge.
-   Rotations come from the index so the wall hangs a touch unevenly. */
+/* ── Work: the reference card ─────────────────────────────────────────────
+   Straight off the poster: a warm card on warmer paper, the number, the
+   title, three lines of copy and a black arrow at the foot — with a soft
+   gradient still life bleeding off the right edge. Nothing is a screenshot;
+   every scene is drawn from gradients and rounded shapes. */
 
-const ROTATIONS = [-1.5, 0.9, -0.6, 1.2, -0.9, 0.7, -1.3, 1.0, -0.5, 1.3, -0.8, 0.6];
+type ArtKind = "panes" | "orb" | "slabs" | "window" | "hill";
 
-/* a tack head per project tint: highlight, body, shade */
-const PIN_TONES: Record<CaseTint, [string, string, string]> = {
-  blue: ["#cdefff", "#5cc6f9", "#1176c9"],
-  lav: ["#e6dcff", "#a78bff", "#5b3fd6"],
-  green: ["#d5f7e3", "#6fd39b", "#20875a"],
-  peach: ["#ffeedd", "#ffb36a", "#d96f18"],
-  dark: ["#c9d6ff", "#6d80e8", "#26357f"],
+/* a scene per project, chosen to suit what the build actually is */
+const ART: Record<string, ArtKind> = {
+  "paypal-copilot": "orb",
+  "amazn-ai": "panes",
+  "xpect-ai": "panes",
+  pulsemesh: "window",
+  "hospital-sql": "slabs",
+  "ml-from-scratch": "slabs",
+  "house-price-predictor": "slabs",
+  "spam-detector": "window",
+  "customer-churn": "hill",
+  "rain-predictor": "hill",
+  "cafe-sales-analysis": "slabs",
+  "decision-trees-forest": "panes",
+  "atlas-agent": "orb",
+  "atherva-automations": "window",
+  portfolio: "window",
 };
 
-function useSheen() {
-  const ref = useRef<HTMLAnchorElement>(null);
+const FALLBACK: Record<CaseTint, ArtKind> = {
+  blue: "panes",
+  lav: "orb",
+  peach: "slabs",
+  green: "hill",
+  dark: "window",
+};
 
-  const onMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = el.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-  };
+const ART_LABELS: Record<string, [string, string, string]> = {
+  orb: ["Route", "Call", "Answer"],
+  window: ["Live", "Tested", "Shipped"],
+};
 
-  const reset = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty("--mx", "50%");
-    el.style.setProperty("--my", "0%");
-  };
+function Art({ kind }: { kind: ArtKind }) {
+  if (kind === "panes")
+    return (
+      <span className="aw-art aw-art--panes" aria-hidden="true">
+        {Array.from({ length: 7 }).map((_, i) => (
+          <i key={i} style={{ ["--i" as string]: i }} />
+        ))}
+      </span>
+    );
 
-  return { ref, onMove, onReset: reset };
-}
+  if (kind === "orb")
+    return (
+      <span className="aw-art aw-art--orb" aria-hidden="true">
+        <b />
+        <span className="aw-art-pills">
+          <s />
+          <span>
+            <i />
+            {ART_LABELS.orb[0]}
+          </span>
+          <span>
+            <i />
+            {ART_LABELS.orb[1]}
+          </span>
+          <span>
+            <i />
+            {ART_LABELS.orb[2]}
+          </span>
+        </span>
+      </span>
+    );
 
-function Pin({ tint }: { tint: CaseTint }) {
-  const [light, mid, deep] = PIN_TONES[tint];
-  const id = `awPin-${tint}`;
+  if (kind === "slabs")
+    return (
+      <span className="aw-art aw-art--slabs" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    );
+
+  if (kind === "window")
+    return (
+      <span className="aw-art aw-art--window" aria-hidden="true">
+        <span className="aw-art-winbar">
+          <i />
+          <i />
+          <i />
+          <s />
+        </span>
+        <span className="aw-art-winmark">
+          <StarMark size={13} />
+        </span>
+        <span className="aw-art-winrow aw-art-winrow--1" />
+        <span className="aw-art-winrow aw-art-winrow--2" />
+        <span className="aw-art-winrow aw-art-winrow--3" />
+      </span>
+    );
 
   return (
-    <span className="aw-wc-pin" aria-hidden="true">
-      <svg viewBox="0 0 30 40" width="30" height="40">
-        <defs>
-          <radialGradient id={`${id}-head`} cx="34%" cy="26%" r="78%">
-            <stop offset="0" stopColor={light} />
-            <stop offset=".36" stopColor={mid} />
-            <stop offset=".74" stopColor={deep} />
-            <stop offset="1" stopColor="#0a1626" />
-          </radialGradient>
-          <linearGradient id={`${id}-needle`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#28384c" />
-            <stop offset=".45" stopColor="#a3b8cb" />
-            <stop offset="1" stopColor="#1a2734" />
-          </linearGradient>
-          <filter id={`${id}-sh`} x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="2.4" />
-          </filter>
-        </defs>
-        <ellipse cx="16.5" cy="16" rx="11" ry="9" fill={deep} opacity=".26" filter={`url(#${id}-sh)`} />
-        <path d="M15 16.5 12.4 33.6l2.7 4.6 2.6-4.6-2.7-17.1Z" fill={`url(#${id}-needle)`} />
-        <ellipse cx="14" cy="14.4" rx="10.4" ry="9.4" fill={`url(#${id}-head)`} />
-        <ellipse cx="14" cy="14.4" rx="10.4" ry="9.4" fill="none" stroke="#0a1626" strokeOpacity=".3" />
-        <ellipse cx="10.6" cy="10.4" rx="4" ry="2.7" fill="#fff" opacity=".82" transform="rotate(-18 10.6 10.4)" />
-        <ellipse cx="14" cy="21.4" rx="6.2" ry="1.8" fill="#06131f" opacity=".3" />
-      </svg>
+    <span className="aw-art aw-art--hill" aria-hidden="true">
+      <i />
+      <b />
     </span>
   );
 }
@@ -83,37 +113,23 @@ export function WorkCard({
   project,
   total,
   index,
-  featured = false,
 }: {
   project: CaseStudy;
   total: string;
   index: number;
-  featured?: boolean;
 }) {
-  const { ref, onMove, onReset } = useSheen();
-  const tint: CaseTint = project.tint;
+  const art = ART[project.slug] ?? FALLBACK[project.tint];
 
   return (
-    <div
-      className="aw-wc-tilt"
-      style={{ ["--wc-rot" as string]: `${ROTATIONS[index % ROTATIONS.length]}deg` }}
+    <a
+      href={`#/work/${project.slug}`}
+      className={`aw-wc aw-wc--${art}`}
+      style={{ ["--wc-i" as string]: index }}
     >
-      <Pin tint={tint} />
-      <a
-        ref={ref}
-        href={`#/work/${project.slug}`}
-        onPointerMove={onMove}
-        onPointerLeave={onReset}
-        onBlur={onReset}
-        className={`aw-wc aw-wc--${tint}${featured ? " aw-wc--featured" : ""}`}
-        style={{ ["--wc-i" as string]: index }}
-      >
-        <span className="aw-wc-sheen" aria-hidden="true" />
-        <span className="aw-wc-ghost" aria-hidden="true">
-          {project.index}
-        </span>
+      <Art kind={art} />
 
-        <span className="aw-wc-chip">{project.category}</span>
+      <span className="aw-wc-body">
+        <span className="aw-wc-index">{project.index}</span>
 
         <h3 className="aw-wc-title">
           {project.title} <em className="aw-italic">{project.accent}</em>
@@ -121,44 +137,22 @@ export function WorkCard({
 
         <p className="aw-wc-sum">{project.summary}</p>
 
-        {featured && (
-          <div className="aw-wc-metrics">
-            {project.metrics.map((metric) => (
-              <div key={metric.label}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <span className="aw-wc-foot">
-          <span className="aw-wc-meta">
-            {project.index}
-            <span className="aw-wc-of">/{total}</span>
-            <span className="aw-wc-sep">·</span>
-            {project.year}
-          </span>
-          <span className="aw-wc-go">
-            <ArrowUpRight size={12} strokeWidth={2.2} />
-          </span>
+        <span className="aw-wc-go">
+          <ArrowUpRight size={13} strokeWidth={2.1} />
         </span>
-      </a>
-    </div>
+      </span>
+    </a>
   );
 }
 
-/* The case-study page keeps the same ticket, carrying the project's facts. */
+/* The case-study page carries the same card language, facts instead of art. */
 export function WorkHeader({ project, total }: { project: CaseStudy; total: string }) {
   return (
-    <div className="aw-wc-tilt aw-wc-tilt--flat">
-      <Pin tint={project.tint} />
-      <div className={`aw-wc aw-wc--${project.tint} aw-wc--header`}>
-        <span className="aw-wc-ghost" aria-hidden="true">
-          {project.index}
+    <div className="aw-wc aw-wc--facts">
+      <span className="aw-wc-body">
+        <span className="aw-wc-index">
+          {project.index} / {total}
         </span>
-
-        <span className="aw-wc-chip">{project.category}</span>
 
         <h3 className="aw-wc-title">{project.name}</h3>
 
@@ -177,18 +171,10 @@ export function WorkHeader({ project, total }: { project: CaseStudy; total: stri
           </div>
         </dl>
 
-        <span className="aw-wc-foot">
-          <span className="aw-wc-meta">
-            {project.index}
-            <span className="aw-wc-of">/{total}</span>
-            <span className="aw-wc-sep">·</span>
-            {project.year}
-          </span>
-          <span className="aw-wc-brand">
-            <StarMark size={9} /> Case study
-          </span>
+        <span className="aw-wc-brand">
+          <StarMark size={9} /> Case study
         </span>
-      </div>
+      </span>
     </div>
   );
 }
